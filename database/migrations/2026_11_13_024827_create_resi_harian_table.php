@@ -11,7 +11,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('resi_harian', function (Blueprint $table) {
-            $table->date('tanggal');
+            $table->date('tanggal')->primary();
             $table->integer('nomor_terakhir')->default(0);
         });
     }
