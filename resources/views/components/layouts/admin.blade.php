@@ -2,7 +2,7 @@
 
 @php
     $menus = [
-        ['label' => 'Paket', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard'],
+        ['label' => 'Paket', 'route' => 'admin.dashboard', 'active' => ['admin.dashboard', 'admin.paket.*']],
         ['label' => 'Penugasan Kurir', 'route' => 'admin.penugasan.index', 'active' => 'admin.penugasan.*'],
         ['label' => 'Setoran COD', 'route' => 'admin.setoran.index', 'active' => 'admin.setoran.*'],
         ['label' => 'Pelanggan', 'route' => 'admin.pelanggan.index', 'active' => 'admin.pelanggan.*'],
@@ -21,12 +21,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }} - Priangan Kilat Express</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('styles')
 </head>
 
 <body class="bg-[#F4F6FA] font-sans text-[#344054]">
     <div class="flex min-h-screen">
-        <aside
-            class="sticky top-0 flex h-screen w-[324px] shrink-0 flex-col border-r border-[#667085]/20 bg-white px-5 py-6">
+        <aside class="sticky top-0 flex h-screen w-81 shrink-0 flex-col border-r border-[#667085]/20 bg-white px-5 py-6">
             <a href="{{ route('admin.dashboard') }}"
                 class="flex min-h-14 items-center justify-center rounded-full bg-[#344054] px-4 text-lg font-bold text-white">
                 Priangan Kilat Express
@@ -34,12 +34,17 @@
 
             <nav aria-label="Menu Admin" class="mt-18 space-y-3 px-4">
                 @foreach ($menus as $menu)
-                    @if (Route::has($menu['route']))
-                        <a href="{{ route($menu['route']) }}" @class([
+                    @php
+                        $menuRoute = $menu['route'];
+                        $menuActive = (array) $menu['active'];
+                    @endphp
+
+                    @if (Route::has($menuRoute))
+                        <a href="{{ route($menuRoute) }}" @class([
                             'block rounded-lg px-5 py-3 text-lg',
-                            'bg-[#344054] text-white' => request()->routeIs($menu['active']),
+                            'bg-[#344054] text-white' => request()->routeIs(...$menuActive),
                             'bg-[#667085]/10 hover:bg-[#667085]/20' => !request()->routeIs(
-                                $menu['active']),
+                                ...$menuActive),
                         ])>
                             {{ $menu['label'] }}
                         </a>

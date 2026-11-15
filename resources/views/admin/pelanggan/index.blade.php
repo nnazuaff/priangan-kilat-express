@@ -29,7 +29,7 @@
                         <td class="whitespace-nowrap px-4 py-4">
                             {{ $pelanggan->telepon }}
                         </td>
-                        <td class="max-w-sm break-words px-4 py-4">
+                        <td class="max-w-sm wrap-break-word px-4 py-4">
                             {{ $pelanggan->alamat }}
                         </td>
                         <td class="px-4 py-4">

@@ -2,8 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\PaketRiwayat;
-use App\Models\TarifZona;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -46,6 +44,7 @@ class Paket extends Model
             'berat_kg' => 'decimal:2',
             'perlu_verifikasi' => 'boolean',
             'disetor_pada' => 'datetime',
+            'jumlah_gagal' => 'integer',
         ];
     }
 

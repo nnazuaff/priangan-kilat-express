@@ -2,6 +2,11 @@
 
 return [
 
+    'pusat_wilayah' => [
+        'url' => env('LAYANAN_URL', 'https://ukksmkn1katapang.next-it.co.id/ekspedisi'),
+        'api_key' => env('LAYANAN_API_KEY'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services
