@@ -1,11 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\AuthController;
 use App\Http\Middleware\EnsureAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => view('welcome'));
+Route::get('/', fn() => view('welcome'));
 Route::view('/cek-resi', 'cek-resi');
 
 Route::middleware('guest')->group(function () {
@@ -24,12 +25,11 @@ Route::middleware('auth')->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
-    Route::prefix('admin')
-        ->name('admin.')
-        ->middleware(EnsureAdmin::class)
-        ->group(function () {
-            Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
-        });
+    Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(function () {
+        Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+
+        Route::resource('pelanggan', PelangganController::class)->only(['index', 'create', 'store', 'edit', 'update']);
+    });
 
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 });
