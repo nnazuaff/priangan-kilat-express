@@ -10,6 +10,7 @@
 
 <body>
     Welcome
+    <a href="/login">Login</a>
 </body>
 
 </html>

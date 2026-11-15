@@ -23,7 +23,7 @@ class AuthController extends Controller
 
         $credentials['peran'] = ['admin', 'manajer'];
 
-        if (!Auth::attempt($credentials)) {
+        if (! Auth::attempt($credentials)) {
             return back()
                 ->withErrors([
                     'email' => 'Email atau password salah.',
@@ -32,8 +32,9 @@ class AuthController extends Controller
         }
 
         $request->session()->regenerate();
+        $request->session()->forget('url.intended');
 
-        return redirect()->intended(route('dashboard'));
+        return redirect()->route('dashboard');
     }
 
     public function destroy(Request $request): RedirectResponse
