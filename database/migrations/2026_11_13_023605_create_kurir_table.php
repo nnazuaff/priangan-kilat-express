@@ -12,7 +12,7 @@ return new class extends Migration {
     {
         Schema::create('kurir', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->unique()->constrained('users')->cascadeOnDelete();
+            $table->foreignId('user_id')->nullable()->unique()->constrained('users')->restrictOnDelete();
             $table->string('kode', 10)->unique();
             $table->string('nama', 50);
             $table->string('telepon', 15);
