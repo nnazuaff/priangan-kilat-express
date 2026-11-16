@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -38,5 +39,15 @@ class User extends Authenticatable
     public function isManajer(): bool
     {
         return $this->peran === 'manajer';
+    }
+
+    public function isKurir(): bool
+    {
+        return $this->peran === 'kurir';
+    }
+
+    public function kurir(): HasOne
+    {
+        return $this->hasOne(Kurir::class, 'user_id');
     }
 }
