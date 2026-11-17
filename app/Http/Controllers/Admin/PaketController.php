@@ -16,11 +16,52 @@ use Illuminate\View\View;
 
 class PaketController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $pakets = Paket::with(['pelanggan', 'kurir'])->orderByDesc('tanggal_masuk')->orderByDesc('id')->paginate(10);
+        $filters = $request->validate([
+            'q' => ['nullable', 'string', 'max:100'],
+            'status' => ['nullable', 'in:diterima,transit,dikirim,terkirim,gagal_kirim,retur'],
+            'kurir_id' => ['nullable', 'integer', 'exists:kurir,id'],
+            'dari' => ['nullable', 'date_format:Y-m-d'],
+            'sampai' => ['nullable', 'date_format:Y-m-d'],
+        ]);
 
-        return view('admin.dashboard', compact('pakets'));
+        $query = Paket::with(['pelanggan', 'kurir']);
+
+        if (!empty($filters['q'])) {
+            $q = trim($filters['q']);
+            $query->where(function ($sub) use ($q) {
+                $sub->where('no_resi', 'like', "%{$q}%")
+                    ->orWhere('penerima_nama', 'like', "%{$q}%")
+                    ->orWhere('penerima_telepon', 'like', "%{$q}%")
+                    ->orWhereHas('pelanggan', fn($p) => $p->where('nama', 'like', "%{$q}%"));
+            });
+        }
+
+        if (!empty($filters['status'])) {
+            $query->where('status', $filters['status']);
+        }
+
+        if (!empty($filters['kurir_id'])) {
+            $query->where('kurir_id', $filters['kurir_id']);
+        }
+
+        if (!empty($filters['dari'])) {
+            $query->whereDate('tanggal_masuk', '>=', $filters['dari']);
+        }
+
+        if (!empty($filters['sampai'])) {
+            $query->whereDate('tanggal_masuk', '<=', $filters['sampai']);
+        }
+
+        $pakets = $query->orderByDesc('tanggal_masuk')
+            ->orderByDesc('id')
+            ->paginate(10)
+            ->withQueryString();   // ← penting: pagination bawa filter
+
+        $kurirs = \App\Models\Kurir::orderBy('kode')->get(['id', 'kode', 'nama']);
+
+        return view('admin.dashboard', compact('pakets', 'kurirs', 'filters'));
     }
 
     public function create(): View

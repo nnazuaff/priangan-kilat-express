@@ -1,9 +1,68 @@
 <x-layouts.admin title="Daftar Paket">
-    <div class="mb-6 flex justify-end">
+    <div class="mb-4 flex justify-end">
         <a href="{{ route('admin.paket.create') }}" class="rounded-lg bg-[#344054] px-5 py-3 font-bold text-white">
             Input Paket
         </a>
     </div>
+
+    @php
+        $adaFilter =
+            !empty($filters['q']) ||
+            !empty($filters['status']) ||
+            !empty($filters['kurir_id']) ||
+            !empty($filters['dari']) ||
+            !empty($filters['sampai']);
+    @endphp
+
+    <form method="GET" action="{{ route('admin.dashboard') }}"
+        class="mb-4 flex flex-wrap items-center gap-2 rounded-lg border border-[#667085]/30 bg-white p-3">
+
+        <input name="q" type="search" value="{{ $filters['q'] ?? '' }}"
+            placeholder="Cari resi / penerima / pengirim…"
+            class="min-w-50 flex-1 rounded-lg border border-[#667085]/30 px-3 py-2 text-sm">
+
+        <select name="status" class="rounded-lg border border-[#667085]/30 px-3 py-2 text-sm">
+            <option value="">Semua status</option>
+            @foreach ([
+        'diterima' => 'Diterima',
+        'transit' => 'Transit',
+        'dikirim' => 'Dikirim',
+        'terkirim' => 'Terkirim',
+        'gagal_kirim' => 'Gagal Kirim',
+        'retur' => 'Retur',
+    ] as $val => $label)
+                <option value="{{ $val }}" @selected(($filters['status'] ?? '') === $val)>{{ $label }}</option>
+            @endforeach
+        </select>
+
+        <select name="kurir_id" class="rounded-lg border border-[#667085]/30 px-3 py-2 text-sm">
+            <option value="">Semua kurir</option>
+            @foreach ($kurirs as $kurir)
+                <option value="{{ $kurir->id }}" @selected(($filters['kurir_id'] ?? '') == $kurir->id)>
+                    {{ $kurir->kode }} — {{ $kurir->nama }}
+                </option>
+            @endforeach
+        </select>
+
+        <input name="dari" type="date" value="{{ $filters['dari'] ?? '' }}" title="Tanggal dari"
+            class="rounded-lg border border-[#667085]/30 px-3 py-2 text-sm">
+        <input name="sampai" type="date" value="{{ $filters['sampai'] ?? '' }}" title="Tanggal sampai"
+            class="rounded-lg border border-[#667085]/30 px-3 py-2 text-sm">
+
+        <button type="submit" class="rounded-lg bg-[#344054] px-4 py-2 text-sm font-bold text-white">
+            Cari
+        </button>
+
+        @if ($adaFilter)
+            <a href="{{ route('admin.dashboard') }}" class="px-2 text-sm font-medium underline">
+                Reset
+            </a>
+        @endif
+    </form>
+
+    <p class="mb-4 text-sm text-[#667085]">
+        {{ $pakets->total() }} paket{{ $adaFilter ? ' (terfilter)' : '' }}
+    </p>
 
     <div class="overflow-x-auto rounded-lg border border-[#667085]/30 bg-white">
         <table class="w-full min-w-225 text-left text-sm">
@@ -43,7 +102,9 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="8" class="px-4 py-10 text-center text-[#667085]">Belum ada paket.</td>
+                        <td colspan="8" class="px-4 py-10 text-center text-[#667085]">
+                            Tidak ada paket yang cocok dengan filter.
+                        </td>
                     </tr>
                 @endforelse
             </tbody>
