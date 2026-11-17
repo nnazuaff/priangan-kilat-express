@@ -35,14 +35,12 @@ test('the dashboard dispatcher directs admins to their dashboard', function () {
     $this->get('/admin/dashboard')->assertOk()->assertViewIs('admin.dashboard');
 });
 
-test('the dashboard dispatcher displays the manager page for managers', function () {
+test('the dashboard dispatcher directs managers to their own dashboard', function () {
     $user = User::factory()->create(['peran' => 'manajer']);
 
     $this->actingAs($user)->get('/dashboard')
-        ->assertOk()
-        ->assertViewIs('dashboard')
-        ->assertSee($user->nama)
-        ->assertDontSee('Menu Admin');
+        ->assertRedirectToRoute('manajer.dashboard');
+    $this->get('/manajer/dashboard')->assertOk()->assertDontSee('Menu Admin');
 });
 
 test('non-admin staff cannot open the admin dashboard', function (string $peran) {

@@ -41,7 +41,7 @@ Route::middleware('auth')->group(function () {
         }
 
         if ($user->isManajer()) {
-            return view('dashboard');
+            return redirect()->route('manajer.dashboard');
         }
 
         if ($user->isKurir()) {
@@ -58,6 +58,7 @@ Route::middleware('auth')->group(function () {
     // Logout Global
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 
+    require __DIR__.'/manajer.php';
 
     Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(function () {
         Route::get('/setoran', [SetoranCodController::class, 'index'])->name('setoran.index');
