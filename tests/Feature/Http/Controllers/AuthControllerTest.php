@@ -51,11 +51,15 @@ test('non-admin staff cannot open the admin dashboard', function (string $peran)
     $this->actingAs($user)->get('/admin/dashboard')->assertForbidden();
 })->with(['Manajer' => 'manajer', 'Kurir' => 'kurir']);
 
-test('couriers cannot enter the staff dashboard', function () {
-    $user = User::factory()->create(['peran' => 'kurir']);
+test('the dashboard dispatcher sends couriers to their own area', function (bool $temporary, string $route) {
+    $user = User::factory()->create(['peran' => 'kurir', 'wajib_ganti_password' => $temporary]);
 
-    $this->actingAs($user)->get('/dashboard')->assertForbidden();
-});
+    $this->actingAs($user)->get('/dashboard')->assertRedirectToRoute($route);
+    $this->get('/admin/dashboard')->assertForbidden();
+})->with([
+    'temporary password' => [true, 'kurir.password.edit'],
+    'changed password' => [false, 'kurir.dashboard'],
+]);
 
 test('courier credentials cannot be used for staff login', function () {
     $user = User::factory()->create(['peran' => 'kurir']);

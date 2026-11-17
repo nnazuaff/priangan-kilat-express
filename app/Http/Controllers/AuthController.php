@@ -39,11 +39,13 @@ class AuthController extends Controller
 
     public function destroy(Request $request): RedirectResponse
     {
+        $tujuan = $request->user()?->isKurir() ? 'kurir.login' : 'login';
+
         Auth::logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route($tujuan);
     }
 }

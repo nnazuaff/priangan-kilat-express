@@ -2,38 +2,63 @@
 
 use App\Http\Controllers\Admin\AkunKurirController;
 use App\Http\Controllers\Admin\KurirController;
-use App\Http\Controllers\Admin\PenugasanController;
-use App\Http\Controllers\CekResiController;
-
 use App\Http\Controllers\Admin\PaketController;
 use App\Http\Controllers\Admin\PelangganController;
+use App\Http\Controllers\Admin\PenugasanController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CekResiController;
+use App\Http\Controllers\Kurir\AuthKurirController;
+use App\Http\Controllers\Kurir\CodKurirController;
+use App\Http\Controllers\Kurir\PasswordKurirController;
+use App\Http\Controllers\Kurir\TugasKurirController;
 use App\Http\Middleware\EnsureAdmin;
+use App\Http\Middleware\EnsureKurir;
+use App\Http\Middleware\EnsurePasswordChanged;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('welcome'));
+
 Route::get('/cek-resi', [CekResiController::class, 'index'])->name('cek-resi');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
-    Route::post('/login', [AuthController::class, 'store'])->name('login.store');
+    Route::post('/login', [AuthController::class, 'store'])->name('login.store')->middleware('throttle:5,1');
 });
 
 Route::middleware('auth')->group(function () {
+
+    // Pengarah (Dispatcher) Dashboard berdasarkan Role User
     Route::get('/dashboard', function (Request $request) {
-        if ($request->user()->isAdmin()) {
+        $user = $request->user();
+
+        if ($user->isAdmin()) {
             return redirect()->route('admin.dashboard');
         }
 
-        abort_unless($request->user()->isManajer(), 403);
+        if ($user->isManajer()) {
+            return view('dashboard');
+        }
 
-        return view('dashboard');
+        if ($user->isKurir()) {
+            return redirect()->route(
+                $user->wajib_ganti_password
+                ? 'kurir.password.edit'
+                : 'kurir.dashboard'
+            );
+        }
+
+        abort(403);
     })->name('dashboard');
+
+    // Logout Global
+    Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+
 
     Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(function () {
         Route::get('/dashboard', [PaketController::class, 'index'])->name('dashboard');
 
+        // Manajemen Paket (Route spesifik ditaruh sebelum resource)
         Route::get('/paket/cek-zona', [PaketController::class, 'cekZona'])->name('paket.cek-zona');
         Route::get('/paket/{paket}/struk', [PaketController::class, 'struk'])->name('paket.struk');
         Route::patch('/paket/{paket}/transit', [PaketController::class, 'transit'])->name('paket.transit');
@@ -53,18 +78,42 @@ Route::middleware('auth')->group(function () {
             Route::patch('/reset-password', [AkunKurirController::class, 'resetPassword'])->name('reset-password');
         });
 
+        // Manajemen Data Pelanggan
         Route::resource('pelanggan', PelangganController::class)->only(['index', 'create', 'store', 'edit', 'update']);
 
+        // Penugasan Paket
         Route::prefix('penugasan')->name('penugasan.')->group(function () {
             // Daftar paket yang menunggu penugasan.
-            Route::get('/', [PenugasanController::class, 'index',])->name('index');
+            Route::get('/', [PenugasanController::class, 'index'])->name('index');
             // Form penugasan paket tertentu.
-            Route::get('/{paket}/create', [PenugasanController::class, 'create',])->name('create');
+            Route::get('/{paket}/create', [PenugasanController::class, 'create'])->name('create');
             // Proses penugasan.
-            Route::post('/{paket}', [PenugasanController::class, 'store',])->name('store');
+            Route::post('/{paket}', [PenugasanController::class, 'store'])->name('store');
         });
+    });
+});
 
+Route::prefix('kurir')->name('kurir.')->group(function () {
+
+    // Autentikasi Login Kurir
+    Route::middleware('guest')->group(function () {
+        Route::get('/login', [AuthKurirController::class, 'create'])->name('login');
+        Route::post('/login', [AuthKurirController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
     });
 
-    Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+    // Area Kerja Kurir (Wajib Login & Role Kurir)
+    Route::middleware(['auth', EnsureKurir::class])->group(function () {
+        Route::get('/ganti-password', [PasswordKurirController::class, 'edit'])->name('password.edit');
+        Route::patch('/ganti-password', [PasswordKurirController::class, 'update'])->name('password.update');
+
+        // Semua pekerjaan Kurir wajib melewati login, peran, dan ganti password.
+        Route::middleware(EnsurePasswordChanged::class)->group(function () {
+            Route::get('/dashboard', [TugasKurirController::class, 'index'])->name('dashboard');
+            Route::get('/tugas', [TugasKurirController::class, 'index'])->name('tugas.index');
+            Route::get('/tugas/{paket}', [TugasKurirController::class, 'show'])->name('tugas.show');
+            Route::get('/tugas/{paket}/hasil', [TugasKurirController::class, 'edit'])->name('tugas.edit');
+            Route::post('/tugas/{paket}/hasil', [TugasKurirController::class, 'update'])->name('tugas.update');
+            Route::get('/cod', [CodKurirController::class, 'index'])->name('cod.index');
+        });
+    });
 });
