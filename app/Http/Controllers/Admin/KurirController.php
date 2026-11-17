@@ -49,7 +49,13 @@ class KurirController extends Controller
         Request $request,
         Kurir $kurir
     ): RedirectResponse {
-        $kurir->update($this->validateData($request, $kurir));
+        $data = $this->validateData($request, $kurir);
+
+        DB::transaction(function () use ($kurir, $data) {
+            $terkunci = Kurir::whereKey($kurir->id)->lockForUpdate()->firstOrFail();
+            $terkunci->update($data);
+            $terkunci->user?->update(['nama' => $data['nama']]);
+        }, 5);
 
         return redirect()->route('admin.kurir.index')
             ->with('success', 'Data kurir berhasil diubah.');

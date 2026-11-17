@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\AkunKurirController;
+use App\Http\Controllers\Admin\KurirController;
+
 use App\Http\Controllers\Admin\PaketController;
 use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\AuthController;
@@ -34,6 +37,19 @@ Route::middleware('auth')->group(function () {
         Route::patch('/paket/{paket}/transit', [PaketController::class, 'transit'])->name('paket.transit');
         Route::patch('/paket/{paket}/retur', [PaketController::class, 'retur'])->name('paket.retur');
         Route::resource('paket', PaketController::class)->only(['index', 'create', 'store', 'show']);
+
+        // Manajemen Data Kurir & Status Aktif
+        Route::resource('kurir', KurirController::class)->only(['index', 'create', 'store', 'edit', 'update']);
+        Route::patch('/kurir/{kurir}/aktifkan', [KurirController::class, 'aktifkan'])->name('kurir.aktifkan');
+        Route::patch('/kurir/{kurir}/nonaktifkan', [KurirController::class, 'nonaktifkan'])->name('kurir.nonaktifkan');
+
+        // Manajemen Akun Login & Reset Password Kurir
+        Route::prefix('kurir/{kurir}/akun')->name('kurir.akun.')->group(function () {
+            Route::get('/buat', [AkunKurirController::class, 'create'])->name('create');
+            Route::post('/', [AkunKurirController::class, 'store'])->name('store');
+            Route::get('/reset-password', [AkunKurirController::class, 'editPassword'])->name('edit-password');
+            Route::patch('/reset-password', [AkunKurirController::class, 'resetPassword'])->name('reset-password');
+        });
 
         Route::resource('pelanggan', PelangganController::class)->only(['index', 'create', 'store', 'edit', 'update']);
     });
