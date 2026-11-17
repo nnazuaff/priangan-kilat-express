@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AkunKurirController;
 use App\Http\Controllers\Admin\KurirController;
 use App\Http\Controllers\Admin\PenugasanController;
+use App\Http\Controllers\CekResiController;
 
 use App\Http\Controllers\Admin\PaketController;
 use App\Http\Controllers\Admin\PelangganController;
@@ -12,7 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('welcome'));
-Route::view('/cek-resi', 'cek-resi');
+Route::get('/cek-resi', [CekResiController::class, 'index'])->name('cek-resi');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
