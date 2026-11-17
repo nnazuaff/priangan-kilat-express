@@ -117,7 +117,7 @@
                         @break
 
                         @case('transit')
-                            Paket sedang dalam perjalanan menuju hub tujuan.
+                            Paket berada dalam proses transit sebelum ditugaskan kepada kurir.
                         @break
 
                         @case('dikirim')
@@ -129,7 +129,7 @@
                         @break
 
                         @case('gagal_kirim')
-                            Kurir belum berhasil menemui penerima. Paket akan dikirim ulang.
+                            Pengiriman belum berhasil. Admin akan memproses tindak lanjut sesuai batas percobaan pengiriman.
                         @break
 
                         @case('retur')
