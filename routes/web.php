@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AkunKurirController;
 use App\Http\Controllers\Admin\KurirController;
+use App\Http\Controllers\Admin\PenugasanController;
 
 use App\Http\Controllers\Admin\PaketController;
 use App\Http\Controllers\Admin\PelangganController;
@@ -52,6 +53,16 @@ Route::middleware('auth')->group(function () {
         });
 
         Route::resource('pelanggan', PelangganController::class)->only(['index', 'create', 'store', 'edit', 'update']);
+
+        Route::prefix('penugasan')->name('penugasan.')->group(function () {
+            // Daftar paket yang menunggu penugasan.
+            Route::get('/', [PenugasanController::class, 'index',])->name('index');
+            // Form penugasan paket tertentu.
+            Route::get('/{paket}/create', [PenugasanController::class, 'create',])->name('create');
+            // Proses penugasan.
+            Route::post('/{paket}', [PenugasanController::class, 'store',])->name('store');
+        });
+
     });
 
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
