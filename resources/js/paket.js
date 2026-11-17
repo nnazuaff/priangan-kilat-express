@@ -34,12 +34,12 @@ function initializePaketForm(form) {
         const validCod = Number.isInteger(cod) && cod >= 0 && cod <= 2147483647;
         const chargedWeight = validWeight ? Math.max(1, Math.ceil(weight)) : null;
         const codFee = validCod ? (cod > 0 ? Math.max(2000, Math.ceil(cod * 2 / 100)) : 0) : null;
-        const shipping = chargedWeight !== null && Number.isFinite(rate) && rate > 0
+        const shipping = chargedWeight !== null && Number.isFinite(rate) && rate >= 0
             ? Math.ceil(chargedWeight * rate * (express ? 1.5 : 1))
             : null;
         zoneLabel.textContent = zonaLabels[zone] ? `${zonaLabels[zone]}${manual ? ' (manual)' : ''}` : 'Belum ditentukan';
         show('berat', chargedWeight === null ? '—' : `${chargedWeight} kg`);
-        show('tarif', Number.isFinite(rate) && rate > 0 ? rupiah(rate) : '—');
+        show('tarif', Number.isFinite(rate) && rate >= 0 ? rupiah(rate) : '—');
         show('layanan', express ? 'Express (+50%)' : 'Reguler');
         show('ongkir', shipping === null ? '—' : rupiah(shipping));
         show('cod', codFee === null ? '—' : rupiah(codFee));

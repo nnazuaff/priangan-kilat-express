@@ -5,6 +5,10 @@
             'w-full rounded-lg border border-[#667085]/30 bg-white/50 px-4 py-3 focus:border-[#344054] focus:outline-none focus:ring-2 focus:ring-[#344054]/15';
     @endphp
 
+    @if ($errors->has('biaya'))
+        <p role="alert" class="mb-6 rounded-lg bg-red-50 p-4 text-red-800">{{ $errors->first('biaya') }}</p>
+    @endif
+
     @if ($pelanggans->isEmpty())
         <p role="status" class="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-900">
             Belum ada data pelanggan. <a href="{{ route('admin.pelanggan.create') }}"

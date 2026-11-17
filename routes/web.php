@@ -4,8 +4,11 @@ use App\Http\Controllers\Admin\AkunKurirController;
 use App\Http\Controllers\Admin\ImporCsvController;
 use App\Http\Controllers\Admin\KurirController;
 use App\Http\Controllers\Admin\PaketController;
+use App\Http\Controllers\Admin\PasswordController;
 use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\Admin\PenugasanController;
+use App\Http\Controllers\Admin\SetoranCodController;
+use App\Http\Controllers\Admin\TarifController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CekResiController;
 use App\Http\Controllers\Kurir\AuthKurirController;
@@ -57,6 +60,11 @@ Route::middleware('auth')->group(function () {
 
 
     Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(function () {
+        Route::get('/setoran', [SetoranCodController::class, 'index'])->name('setoran.index');
+        Route::patch('/setoran/{paket}', [SetoranCodController::class, 'store'])->name('setoran.store');
+        Route::get('/tarif', [TarifController::class, 'index'])->name('tarif.index');
+        Route::get('/ganti-password', [PasswordController::class, 'edit'])->name('password.edit');
+        Route::patch('/ganti-password', [PasswordController::class, 'update'])->name('password.update');
         Route::get('/impor', [ImporCsvController::class, 'index'])->name('impor.index');
         Route::post('/impor', [ImporCsvController::class, 'store'])->name('impor.store');
         Route::get('/dashboard', [PaketController::class, 'index'])->name('dashboard');
