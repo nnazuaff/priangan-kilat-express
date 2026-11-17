@@ -20,7 +20,7 @@ class EnsureKurir
         );
 
         abort_unless(
-            $user->kurir?->aktif,
+            $user->kurir !== null,
             403
         );
 
