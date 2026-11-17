@@ -1,10 +1,20 @@
-<x-layouts.manajer title="Ganti password">
-    <p class="muted intro">Perbarui password untuk akun {{ auth()->user()->email }}.</p>
-    <section class="panel section"><div class="panel-body"><form method="POST" action="{{ route('manajer.password.update') }}" class="form-stack">
-        @csrf @method('PATCH')
-        <div class="field"><label for="current_password">Password saat ini</label><input id="current_password" name="current_password" type="password" autocomplete="current-password" required @error('current_password') aria-invalid="true" @enderror></div>
-        <div class="field"><label for="password">Password baru</label><input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required aria-describedby="password-help" @error('password') aria-invalid="true" @enderror><small id="password-help">Minimal 8 karakter, berbeda dari password saat ini.</small></div>
-        <div class="field"><label for="password_confirmation">Konfirmasi password baru</label><input id="password_confirmation" name="password_confirmation" type="password" minlength="8" autocomplete="new-password" required></div>
-        <div class="form-actions"><button type="submit" class="button">Simpan password baru</button></div>
-    </form></div></section>
+<x-layouts.manajer title="Ganti Password">
+    <form method="POST" action="{{ route('manajer.password.update') }}"
+        class="max-w-xl space-y-6 rounded-lg border border-[#667085]/30 bg-white p-8">
+        @csrf
+        @method('PATCH')
+        @foreach (['current_password' => 'Password Saat Ini', 'password' => 'Password Baru', 'password_confirmation' => 'Konfirmasi Password Baru'] as $name => $label)
+            <div>
+                <label for="{{ $name }}" class="mb-2 block font-bold">{{ $label }}</label>
+                <input id="{{ $name }}" name="{{ $name }}" type="password" required
+                    @if ($name !== 'current_password') minlength="8" @endif
+                    autocomplete="{{ $name === 'current_password' ? 'current-password' : 'new-password' }}"
+                    class="w-full rounded-lg border border-[#667085]/30 px-4 py-3"
+                    @error($name) aria-invalid="true" @enderror>
+                @error($name)<p class="mt-2 text-sm text-red-700">{{ $message }}</p>@enderror
+            </div>
+        @endforeach
+        <p class="text-sm text-[#667085]">Password baru minimal 8 karakter dan berbeda dari password saat ini.</p>
+        <button type="submit" class="rounded-lg bg-[#344054] px-6 py-3 font-bold text-white">Simpan Password</button>
+    </form>
 </x-layouts.manajer>
