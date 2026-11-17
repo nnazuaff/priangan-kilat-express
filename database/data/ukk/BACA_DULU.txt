@@ -1,0 +1,54 @@
+DATA CSV UNTUK SISWA - UKK RPL 2026/2027
+=========================================
+
+Setiap siswa cukup memakai folder varian yang sesuai dengan soalnya:
+  Varian_A_Klinik      (Soal 1)
+  Varian_B_Ekspedisi   (Soal 2)
+  Varian_C_Kafe        (Soal 3)
+
+Isi setiap folder varian
+------------------------
+1. Data_Awal/
+   Data lama klien yang wajib diimpor ke sistem Anda (fitur impor sesuai soal).
+   Data ini sengaja memuat baris ganda/tidak valid: sistem harus melewatinya dan
+   melaporkannya, bukan berhenti.
+
+2. Data_Seeder_CSV/
+   a. master_*.csv  = MASTER DATA. Diisi lewat seeder/migrasi. Aplikasi TIDAK perlu
+      punya menu kelola (CRUD) untuk data ini, dan menu itu tidak dinilai.
+   b. seed_*.csv    = KEADAAN AWAL UNTUK PENGUJIAN. Dimuat seeder data demo dan
+      dijalankan SESUDAH impor Data_Awal.
+
+Rincian per varian
+------------------
+Varian A - Klinik
+  - master_poli.csv     : kode poli (U, G), nama poli, tarif konsultasi
+                          (Umum Rp50.000, Gigi Rp100.000). Kode poli menjadi awalan
+                          nomor antrian (U-001, G-001).
+  - seed_stok_demo.csv  : obat OBT-016 dibuat bertotal stok 5 dari batch yang belum
+                          kedaluwarsa. Bila stok data awal kurang, tambahkan batch DEMO-016.
+
+Varian B - Ekspedisi
+  - master_zona_tarif.csv  : zona 1-3, nama zona, tarif awal per kg
+                             (8.000 / 12.000 / 20.000). Manajer boleh mengubah tarif
+                             sesudahnya; seeder yang dijalankan ulang tidak boleh
+                             mengembalikan tarif yang sudah diubah.
+  - seed_paket_dikirim.csv : 20 paket berstatus Dikirim untuk kurir KUR-02. Data awal
+                             sudah memuat 4 paket Dikirim milik KUR-02, jadi seeder hanya
+                             menambah sisanya sampai KUR-02 tepat membawa 20 paket.
+
+Varian C - Kafe
+  - master_kategori_menu.csv : kategori menu. Kolom nama_kategori (Minuman, Makanan) sama
+                               dengan kolom kategori di Data_Awal/menu.csv; kode_kategori
+                               hanya contoh dan boleh berbeda.
+  - seed_stok_demo.csv       : stok Susu UHT dibuat 0,3 liter (300 ml).
+
+Format CSV
+----------
+- UTF-8, pemisah koma, baris pertama berisi nama kolom.
+- Angka tanpa titik ribuan; desimal memakai titik (contoh 0.3).
+- Struktur tabel database dan cara seeder membaca CSV dirancang sendiri oleh siswa.
+- Akun dan password tidak ada di CSV ini. Buat akun sesuai soal dan tulis password
+  sementaranya di README proyek Anda.
+
+Seluruh data bersifat fiktif dan hanya untuk keperluan ujian.

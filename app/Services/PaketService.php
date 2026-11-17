@@ -10,9 +10,7 @@ use Illuminate\Validation\ValidationException;
 
 class PaketService
 {
-    public function __construct(private PusatWilayahService $wilayah)
-    {
-    }
+    public function __construct(private PusatWilayahService $wilayah) {}
 
     public function buat(array $data, User $pelaku): Paket
     {
@@ -20,7 +18,7 @@ class PaketService
         $zonaManual = $zonaApi === null;
         $zona = $zonaApi ?? (isset($data['zona']) ? (int) $data['zona'] : null);
 
-        if (!in_array($zona, [1, 2, 3], true)) {
+        if (! in_array($zona, [1, 2, 3], true)) {
             throw ValidationException::withMessages([
                 'zona' => 'Zona tidak tersedia dari layanan. Pilih zona secara manual untuk melanjutkan.',
             ]);
@@ -29,26 +27,14 @@ class PaketService
         return DB::transaction(function () use ($data, $pelaku, $zona, $zonaManual) {
             $tarif = TarifZona::find($zona);
 
-            if (!$tarif || $tarif->harga_per_kg < 0) {
+            if (! $tarif || $tarif->harga_per_kg < 0) {
                 throw ValidationException::withMessages([
                     'zona' => 'Tarif zona belum tersedia. Tarif harus disiapkan sebelum paket disimpan.',
                 ]);
             }
 
-            $beratPerseratus = (int) round((float) $data['berat_kg'] * 100);
-            $beratTagih = max(1, intdiv($beratPerseratus + 99, 100));
-            $ongkirDasar = $beratTagih * (int) $tarif->harga_per_kg;
-            $ongkir = $data['layanan'] === 'express'
-                ? intdiv($ongkirDasar * 3 + 1, 2)
-                : $ongkirDasar;
             $nilaiCod = (int) ($data['nilai_cod'] ?? 0);
-            $biayaCod = $nilaiCod > 0 ? max(2000, intdiv($nilaiCod * 2 + 99, 100)) : 0;
-
-            if ($ongkir > 2147483647) {
-                throw ValidationException::withMessages([
-                    'berat_kg' => 'Ongkir melampaui kapasitas penyimpanan. Periksa kembali berat dan tarif.',
-                ]);
-            }
+            $biaya = BiayaPaketService::hitung((string) $data['berat_kg'], $data['layanan'], (int) $tarif->harga_per_kg, $nilaiCod);
 
             $sekarang = now();
             $tanggal = $sekarang->toDateString();
@@ -66,13 +52,13 @@ class PaketService
                 'zona' => $zona,
                 'zona_manual' => $zonaManual,
                 'berat_kg' => $data['berat_kg'],
-                'berat_tagih' => $beratTagih,
+                'berat_tagih' => $biaya['berat_tagih'],
                 'perlu_verifikasi' => false,
                 'layanan' => $data['layanan'],
                 'tarif_per_kg' => $tarif->harga_per_kg,
-                'ongkir' => $ongkir,
+                'ongkir' => $biaya['ongkir'],
                 'nilai_cod' => $nilaiCod,
-                'biaya_cod' => $biayaCod,
+                'biaya_cod' => $biaya['biaya_cod'],
                 'status' => 'diterima',
                 'jumlah_gagal' => 0,
             ]);
@@ -97,7 +83,7 @@ class PaketService
             $boleh = ($tujuan === 'transit' && $terkunci->status === 'diterima')
                 || ($tujuan === 'retur' && $terkunci->status === 'gagal_kirim' && $terkunci->jumlah_gagal === 2);
 
-            if (!$boleh) {
+            if (! $boleh) {
                 throw ValidationException::withMessages([
                     'status' => 'Perubahan status ditolak. Transit hanya dari Diterima; Retur hanya setelah dua kali Gagal Kirim. Status final tidak dapat diubah.',
                 ]);
@@ -117,17 +103,6 @@ class PaketService
 
     private function nomorResi(string $tanggal, string $kodeTanggal): string
     {
-        DB::table('resi_harian')->insertOrIgnore(['tanggal' => $tanggal, 'nomor_terakhir' => 0]);
-        $harian = DB::table('resi_harian')->where('tanggal', $tanggal)->lockForUpdate()->first();
-        $nomor = $harian->nomor_terakhir;
-
-        do {
-            $nomor++;
-            $resi = sprintf('PKE-%s-%04d', $kodeTanggal, $nomor);
-        } while (Paket::where('no_resi', $resi)->exists());
-
-        DB::table('resi_harian')->where('tanggal', $tanggal)->update(['nomor_terakhir' => $nomor]);
-
-        return $resi;
+        return app(ResiService::class)->buat($tanggal, $kodeTanggal);
     }
 }

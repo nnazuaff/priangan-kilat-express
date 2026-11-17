@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AkunKurirController;
+use App\Http\Controllers\Admin\ImporCsvController;
 use App\Http\Controllers\Admin\KurirController;
 use App\Http\Controllers\Admin\PaketController;
 use App\Http\Controllers\Admin\PelangganController;
@@ -56,6 +57,8 @@ Route::middleware('auth')->group(function () {
 
 
     Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(function () {
+        Route::get('/impor', [ImporCsvController::class, 'index'])->name('impor.index');
+        Route::post('/impor', [ImporCsvController::class, 'store'])->name('impor.store');
         Route::get('/dashboard', [PaketController::class, 'index'])->name('dashboard');
 
         // Manajemen Paket (Route spesifik ditaruh sebelum resource)

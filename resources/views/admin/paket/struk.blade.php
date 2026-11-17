@@ -73,7 +73,7 @@
             </div>
             <div class="grid grid-cols-[145px_minmax(0,1fr)] gap-3">
                 <dt class="text-[#667085]">Alamat penerima</dt>
-                <dd class="wrap-break-word">{{ $paket->penerima_alamat }}</dd>
+                <dd class="wrap-break-word">{{ $paket->penerima_alamat ?? 'Tidak tersedia pada data historis' }}</dd>
             </div>
             <div class="grid grid-cols-[145px_minmax(0,1fr)] gap-3">
                 <dt class="text-[#667085]">Kota tujuan</dt>
@@ -104,21 +104,21 @@
             @endif
             <div class="grid grid-cols-[145px_minmax(0,1fr)] gap-3">
                 <dt class="text-[#667085]">Tarif per kg</dt>
-                <dd class="font-bold">Rp{{ number_format($paket->tarif_per_kg, 0, ',', '.') }}</dd>
+                <dd class="font-bold">{{ $paket->tarif_per_kg === null ? 'Belum diketahui' : 'Rp'.number_format($paket->tarif_per_kg, 0, ',', '.') }}</dd>
             </div>
             <div class="grid grid-cols-[145px_minmax(0,1fr)] gap-3">
                 <dt class="text-[#667085]">Ongkos kirim</dt>
-                <dd class="font-bold">Rp{{ number_format($paket->ongkir, 0, ',', '.') }}</dd>
+                <dd class="font-bold">{{ $paket->ongkir === null ? 'Belum diketahui' : 'Rp'.number_format($paket->ongkir, 0, ',', '.') }}</dd>
             </div>
             <div class="grid grid-cols-[145px_minmax(0,1fr)] gap-3">
                 <dt class="text-[#667085]">Biaya COD</dt>
-                <dd class="font-bold">Rp{{ number_format($paket->biaya_cod, 0, ',', '.') }}</dd>
+                <dd class="font-bold">{{ $paket->biaya_cod === null ? 'Belum diketahui' : 'Rp'.number_format($paket->biaya_cod, 0, ',', '.') }}</dd>
             </div>
         </dl>
         <div class="space-y-5 border-t border-[#667085]/25 pt-6">
             <div class="flex flex-wrap items-center justify-between gap-3 font-bold"><span>TOTAL BAYAR DI
                     LOKET</span><span
-                    class="text-2xl">Rp{{ number_format($paket->ongkir + $paket->biaya_cod, 0, ',', '.') }}</span>
+                    class="text-2xl">{{ $paket->ongkir === null || $paket->biaya_cod === null ? 'Belum diketahui' : 'Rp'.number_format($paket->ongkir + $paket->biaya_cod, 0, ',', '.') }}</span>
             </div>
             <div class="flex flex-wrap justify-between gap-3 text-sm"><span>Nilai COD (ditagih ke penerima)</span><span
                     class="font-bold">Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</span></div>

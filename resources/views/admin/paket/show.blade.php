@@ -33,7 +33,7 @@
                 </div>
                 <div class="grid grid-cols-[140px_minmax(0,1fr)] gap-3">
                     <dt class="text-[#667085]">Alamat penerima</dt>
-                    <dd class="wrap-break-word">{{ $paket->penerima_alamat }}</dd>
+                    <dd class="wrap-break-word">{{ $paket->penerima_alamat ?? 'Tidak tersedia pada data historis' }}</dd>
                 </div>
                 <div class="grid grid-cols-[140px_minmax(0,1fr)] gap-3">
                     <dt class="text-[#667085]">Kota tujuan</dt>
@@ -106,10 +106,10 @@
                     <p class="rounded-lg bg-[#F4F6FA] p-4 text-sm">Status {{ $paket->status_label }} bersifat final.
                     </p>
                 @elseif ($paket->status === 'transit')
-                    <p class="rounded-lg bg-[#F4F6FA] p-4 text-sm">Paket menunggu penugasan kepada kurir.</p>
+                    <p class="rounded-lg bg-[#F4F6FA] p-4 text-sm">Paket menunggu penugasan kepada kurir.</p><a href="{{ route('admin.penugasan.create', $paket) }}" class="mt-4 inline-block rounded-lg bg-[#344054] px-5 py-3 font-bold text-white">Tugaskan Kurir</a>
                 @elseif ($paket->status === 'gagal_kirim')
                     <p class="rounded-lg bg-[#F4F6FA] p-4 text-sm">Paket dapat dikirim ulang melalui penugasan kepada
-                        kurir.</p>
+                        kurir.</p><a href="{{ route('admin.penugasan.create', $paket) }}" class="mt-4 inline-block rounded-lg bg-[#344054] px-5 py-3 font-bold text-white">Kirim Ulang</a>
                 @else
                     <p class="rounded-lg bg-[#F4F6FA] p-4 text-sm">Paket sedang dibawa kurir. Hasil pengiriman
                         dilaporkan oleh kurir yang ditugaskan.</p>
@@ -124,19 +124,19 @@
                 <dl class="space-y-3 text-sm">
                     <div class="flex justify-between gap-3">
                         <dt>Tarif per kg</dt>
-                        <dd class="font-bold">Rp{{ number_format($paket->tarif_per_kg, 0, ',', '.') }}</dd>
+                        <dd class="font-bold">{{ $paket->tarif_per_kg === null ? 'Belum diketahui' : 'Rp'.number_format($paket->tarif_per_kg, 0, ',', '.') }}</dd>
                     </div>
                     <div class="flex justify-between gap-3">
                         <dt>Ongkos kirim</dt>
-                        <dd class="font-bold">Rp{{ number_format($paket->ongkir, 0, ',', '.') }}</dd>
+                        <dd class="font-bold">{{ $paket->ongkir === null ? 'Belum diketahui' : 'Rp'.number_format($paket->ongkir, 0, ',', '.') }}</dd>
                     </div>
                     <div class="flex justify-between gap-3">
                         <dt>Biaya COD</dt>
-                        <dd class="font-bold">Rp{{ number_format($paket->biaya_cod, 0, ',', '.') }}</dd>
+                        <dd class="font-bold">{{ $paket->biaya_cod === null ? 'Belum diketahui' : 'Rp'.number_format($paket->biaya_cod, 0, ',', '.') }}</dd>
                     </div>
                     <div class="flex justify-between gap-3 border-t border-[#667085]/20 pt-4 font-bold">
                         <dt>Total bayar di loket</dt>
-                        <dd>Rp{{ number_format($paket->ongkir + $paket->biaya_cod, 0, ',', '.') }}</dd>
+                        <dd>{{ $paket->ongkir === null || $paket->biaya_cod === null ? 'Belum diketahui' : 'Rp'.number_format($paket->ongkir + $paket->biaya_cod, 0, ',', '.') }}</dd>
                     </div>
                     <div class="flex justify-between gap-3">
                         <dt>COD ditagih ke penerima</dt>
@@ -167,23 +167,27 @@
                         <tr class="border-t border-[#667085]/20 align-top">
                             <td class="whitespace-nowrap px-4 py-4">{{ $riwayat->created_at->format('d/m/Y H:i') }}
                             </td>
-                            <td class="px-4 py-4">{{ $statusLabels[$riwayat->status_dari] ?? '—' }} →
-                                {{ $statusLabels[$riwayat->status_ke] ?? $riwayat->status_ke }}</td>
-                            <td class="px-4 py-4">{{ ucfirst($riwayat->pelaku_peran) }}@if ($riwayat->user)
-                                    ({{ $riwayat->user->nama }})
+                            <td class="px-4 py-4">
+                                @if ($riwayat->status_dari)
+                                    {{ $statusLabels[$riwayat->status_dari] ?? $riwayat->status_dari }} →
+                                    {{ $statusLabels[$riwayat->status_ke] ?? $riwayat->status_ke }}
+                                @else
+                                    <span
+                                        class="font-bold">{{ $statusLabels[$riwayat->status_ke] ?? $riwayat->status_ke }}</span>
                                 @endif
                             </td>
+                            <td class="px-4 py-4">{{ ucfirst($riwayat->pelaku_peran) }} @if ($riwayat->user) ({{ $riwayat->user->nama }}) @endif</td>
                             <td class="max-w-sm wrap-break-word px-4 py-4">{{ $riwayat->catatan ?? '—' }}</td>
                         </tr>
-                        @empty
-                            <tr>
-                                <td colspan="4" class="px-4 py-8 text-center text-[#667085]">Belum ada riwayat.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </section>
-        <a href="{{ route('admin.dashboard') }}" class="mt-6 inline-block text-sm font-bold underline">Kembali ke daftar
-            paket</a>
-    </x-layouts.admin>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="px-4 py-8 text-center text-[#667085]">Belum ada riwayat.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <a href="{{ route('admin.dashboard') }}" class="mt-6 inline-block text-sm font-bold underline">Kembali ke daftar
+        paket</a>
+</x-layouts.admin>

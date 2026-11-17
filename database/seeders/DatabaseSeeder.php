@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\TarifZona;
 use App\Models\User;
+use App\Support\CsvUkk;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -34,7 +35,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        foreach ([1 => 8000, 2 => 12000, 3 => 20000] as $zona => $harga) {
+        foreach (CsvUkk::tarifAwal() as $zona => $harga) {
             TarifZona::firstOrCreate(
                 ['zona' => $zona],
                 ['harga_per_kg' => $harga]
