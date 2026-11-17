@@ -25,7 +25,7 @@ class PusatWilayahService
                 ->withHeaders(['X-API-Key' => $key])
                 ->withoutRedirecting()
                 ->connectTimeout(2)
-                ->timeout(5)
+                ->timeout(10)
                 ->get($url . '/wilayah', ['kota' => trim($kota)]);
         } catch (ConnectionException | InvalidArgumentException) {
             return null;
