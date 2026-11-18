@@ -81,7 +81,13 @@
             <tbody>
                 @forelse ($pakets as $paket)
                     <tr class="border-t border-[#667085]/20 align-top">
-                        <td class="whitespace-nowrap px-4 py-4 font-medium">{{ $paket->no_resi }}</td>
+                        <td class="whitespace-nowrap px-4 py-4 font-medium">
+                            <p>{{ $paket->no_resi }}</p>
+                            @if ($paket->perlu_verifikasi)
+                                <span class="mt-2 inline-block rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900"
+                                    title="Berat paket belum tersedia">Perlu verifikasi</span>
+                            @endif
+                        </td>
                         <td class="whitespace-nowrap px-4 py-4">{{ $paket->tanggal_masuk->format('d/m/Y') }}</td>
                         <td class="px-4 py-4">{{ $paket->pelanggan->nama }}</td>
                         <td class="px-4 py-4">{{ $paket->penerima_nama }}</td>

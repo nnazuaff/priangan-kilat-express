@@ -282,6 +282,34 @@ test('admins can read the package list form detail and receipt', function () {
     $this->get('/admin/paket/'.$paket->id.'/struk')->assertOk()->assertSee($paket->no_resi);
 });
 
+test('the admin package list marks missing historical weight for verification without changing the packet', function () {
+    $paket = paketRecordFixture([
+        'berat_kg' => null,
+        'berat_tagih' => null,
+        'ongkir' => null,
+        'perlu_verifikasi' => true,
+        'penerima_alamat' => null,
+    ]);
+    $before = $paket->fresh()->getRawOriginal();
+    $this->actingAs(User::factory()->create(['peran' => 'admin']));
+
+    $this->get('/admin/dashboard')->assertOk()->assertSee($paket->no_resi)->assertSee('Perlu verifikasi');
+    $this->get('/admin/paket')->assertOk()->assertSee('Perlu verifikasi');
+    expect($paket->fresh()->getRawOriginal())->toBe($before);
+});
+
+test('a missing imported recipient address does not add a weight verification label', function () {
+    $paket = paketRecordFixture(['penerima_alamat' => null, 'perlu_verifikasi' => false]);
+    $before = $paket->fresh()->getRawOriginal();
+    $this->actingAs(User::factory()->create(['peran' => 'admin']));
+
+    $this->get('/admin/dashboard')->assertOk()->assertSee($paket->no_resi)->assertDontSee('Perlu verifikasi');
+    $this->get('/admin/paket')->assertOk()->assertDontSee('Perlu verifikasi');
+    $this->get('/admin/paket/'.$paket->id)->assertOk()
+        ->assertSee($paket->penerima_telepon)->assertSee('Tidak tersedia pada data historis');
+    expect($paket->fresh()->getRawOriginal())->toBe($before);
+});
+
 test('admin status transitions record the actor previous status and note', function (string $initial, int $failures, string $action, string $expected) {
     $paket = paketRecordFixture(['status' => $initial, 'jumlah_gagal' => $failures]);
     $admin = User::factory()->create(['peran' => 'admin']);
