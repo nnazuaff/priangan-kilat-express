@@ -1,6 +1,7 @@
 <x-layouts.admin title="Detail Paket">
     @php
         $beratVolumetrik = $paket->berat_volumetrik;
+        $totalBayarLoket = $paket->total_bayar_loket;
         $statusLabels = [
             'diterima' => 'Diterima',
             'transit' => 'Transit',
@@ -145,9 +146,14 @@
                         <dt>Biaya COD</dt>
                         <dd class="font-bold">{{ $paket->biaya_cod === null ? 'Belum diketahui' : 'Rp'.number_format($paket->biaya_cod, 0, ',', '.') }}</dd>
                     </div>
+                    <div class="flex justify-between gap-3">
+                        <dt>Biaya asuransi</dt>
+                        <dd class="font-bold">Rp{{ number_format($paket->biaya_asuransi, 0, ',', '.') }}</dd>
+                    </div>
                     <div class="flex justify-between gap-3 border-t border-[#667085]/20 pt-4 font-bold">
                         <dt>Total bayar di loket</dt>
-                        <dd>{{ $paket->ongkir === null || $paket->biaya_cod === null ? 'Belum diketahui' : 'Rp'.number_format($paket->ongkir + $paket->biaya_cod, 0, ',', '.') }}</dd>
+                        <dd>{{ $totalBayarLoket === null ? 'Belum diketahui' : 'Rp' . number_format($totalBayarLoket, 0, ',', '.') }}
+                        </dd>
                     </div>
                     <div class="flex justify-between gap-3">
                         <dt>COD ditagih ke penerima</dt>

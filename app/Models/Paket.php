@@ -35,6 +35,8 @@ class Paket extends Model
         'ongkir',
         'nilai_cod',
         'biaya_cod',
+        'nilai_barang',
+        'biaya_asuransi',
         'status',
         'jumlah_gagal',
         'disetor_pada',
@@ -90,6 +92,15 @@ class Paket extends Model
         $volume = BiayaPaketService::volumeDimensi($this->panjang_cm, $this->lebar_cm, $this->tinggi_cm);
 
         return $volume === null ? null : $volume / BiayaPaketService::PEMBAGI_VOLUME;
+    }
+
+    public function getTotalBayarLoketAttribute(): ?int
+    {
+        if ($this->ongkir === null || $this->biaya_cod === null) {
+            return null;
+        }
+
+        return $this->ongkir + $this->biaya_cod + $this->biaya_asuransi;
     }
 
     public function getStatusLabelAttribute(): string

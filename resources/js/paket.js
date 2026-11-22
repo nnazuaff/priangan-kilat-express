@@ -19,6 +19,9 @@ function initializePaketForm(form) {
     const status = form.querySelector('[data-zona-status]');
     const tarifs = JSON.parse(form.dataset.tarifs || '{}');
     const dimensions = [...form.querySelectorAll("[data-dimensi]")];
+    const insurance = form.elements.asuransikan;
+    const itemValue = form.elements.nilai_barang;
+    const itemValueContainer = form.querySelector("[data-nilai-barang]");
     let manual = form.dataset.manualZona === 'true';
     let automaticZone = null;
     let lastCheckedCity = '';
@@ -74,6 +77,15 @@ function initializePaketForm(form) {
                 ? Math.max(2000, Math.ceil((cod * 2) / 100))
                 : 0
             : null;
+        itemValueContainer.hidden = !insurance.checked;
+        itemValue.disabled = !insurance.checked;
+        itemValue.required = insurance.checked;
+        let insuranceFee = 0;
+        if (insurance.checked) {
+            insuranceFee = itemValue.validity.valid
+                ? Math.ceil(itemValue.valueAsNumber / 200)
+                : null;
+        }
         const shippingEstimate =
             chargedWeight !== null && Number.isFinite(rate) && rate >= 0
                 ? Math.ceil(chargedWeight * rate * (express ? 1.5 : 1))
@@ -101,7 +113,13 @@ function initializePaketForm(form) {
         show("layanan", express ? "Express (+50%)" : "Reguler");
         show("ongkir", shipping === null ? "—" : rupiah(shipping));
         show("cod", codFee === null ? "—" : rupiah(codFee));
-        show('total', shipping === null || codFee === null ? '—' : rupiah(shipping + codFee));
+        show("asuransi", insuranceFee === null ? "—" : rupiah(insuranceFee));
+        show(
+            "total",
+            shipping === null || codFee === null || insuranceFee === null
+                ? "—"
+                : rupiah(shipping + codFee + insuranceFee),
+        );
     }
 
     function enableManual(message) {
@@ -196,6 +214,8 @@ function initializePaketForm(form) {
     form.elements.berat_kg.addEventListener('input', preview);
     dimensions.forEach((input) => input.addEventListener("input", preview));
     form.elements.nilai_cod.addEventListener('input', preview);
+    insurance.addEventListener("change", preview);
+    itemValue.addEventListener("input", preview);
     form.querySelectorAll('[name="layanan"]').forEach((input) => input.addEventListener('change', preview));
     form.addEventListener('submit', () => {
         const submit = form.querySelector('[type="submit"]');

@@ -31,7 +31,7 @@ class LaporanService
 
         // Never turn a missing historical price into zero or recompute from today's tariff.
         $perZona = (clone $paket)->selectRaw('zona, COUNT(*) as jumlah_paket')
-            ->selectRaw('SUM(CASE WHEN ongkir IS NOT NULL AND biaya_cod IS NOT NULL THEN ongkir + biaya_cod ELSE NULL END) as pendapatan')
+            ->selectRaw('SUM(CASE WHEN ongkir IS NOT NULL AND biaya_cod IS NOT NULL THEN CAST(ongkir AS DECIMAL(20,0)) + biaya_cod + biaya_asuransi ELSE NULL END) as pendapatan')
             ->selectRaw('SUM(CASE WHEN ongkir IS NULL OR biaya_cod IS NULL THEN 1 ELSE 0 END) as jumlah_belum_diketahui')
             ->groupBy('zona')->get()->keyBy('zona');
         $pendapatan = TarifZona::orderBy('zona')->get()->map(function ($tarif) use ($perZona) {

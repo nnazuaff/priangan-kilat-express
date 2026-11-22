@@ -165,6 +165,30 @@
                     <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
                 @enderror
             </div>
+
+            <fieldset>
+                <legend class="mb-2 font-bold">Asuransi</legend>
+                <label class="flex items-center gap-3">
+                    <input name="asuransikan" type="checkbox" value="1" @checked(old('asuransikan'))
+                        aria-describedby="asuransi-hint" class="size-4 accent-[#344054]">
+                    Asuransikan paket
+                </label>
+                <p id="asuransi-hint" class="mt-2 text-sm text-[#667085]">Biaya 0,5% dari nilai barang dibayar
+                    pengirim di loket.</p>
+                @error('asuransikan')
+                    <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
+                @enderror
+                <div data-nilai-barang class="mt-3">
+                    <label for="nilai_barang" class="mb-2 block text-sm font-medium">Nilai barang (Rp)</label>
+                    <input id="nilai_barang" name="nilai_barang" type="number" inputmode="numeric" min="1"
+                        max="2147483647" step="1" value="{{ old('nilai_barang') }}"
+                        class="{{ $inputClass }}"
+                        @error('nilai_barang') aria-invalid="true" aria-describedby="nilai-barang-error" @enderror>
+                    @error('nilai_barang')
+                        <p id="nilai-barang-error" class="mt-2 text-sm text-red-700">{{ $message }}</p>
+                    @enderror
+                </div>
+            </fieldset>
         </div>
 
         <div class="space-y-6 xl:sticky xl:top-8">
@@ -202,6 +226,10 @@
                     <div class="flex justify-between gap-3">
                         <dt class="text-[#667085]">Biaya COD</dt>
                         <dd data-preview="cod" class="font-bold">Rp0</dd>
+                    </div>
+                    <div class="flex justify-between gap-3">
+                        <dt class="text-[#667085]">Biaya asuransi</dt>
+                        <dd data-preview="asuransi" class="font-bold">Rp0</dd>
                     </div>
                 </dl>
                 <div class="mt-6 border-t border-[#667085]/25 pt-6">

@@ -18,10 +18,13 @@ class BiayaPaketService
         return self::perseratus($panjang) * self::perseratus($lebar) * self::perseratus($tinggi);
     }
 
-    public static function hitung(?string $berat, string $layanan, int $tarif, int $cod, ?int $volume = null): array
+    public static function hitung(?string $berat, string $layanan, int $tarif, int $cod, ?int $volume = null, ?int $nilaiBarang = null): array
     {
         if (!in_array($layanan, ['reguler', 'express'], true) || $tarif < 0 || $cod < 0 || $cod > 2147483647) {
             throw ValidationException::withMessages(['biaya' => 'Layanan, tarif atau nilai COD tidak valid.']);
+        }
+        if ($nilaiBarang !== null && ($nilaiBarang <= 0 || $nilaiBarang > 2147483647)) {
+            throw ValidationException::withMessages(['nilai_barang' => 'Nilai barang harus positif dan sesuai kapasitas penyimpanan.']);
         }
         $tagih = null;
         $ongkir = null;
@@ -43,6 +46,7 @@ class BiayaPaketService
             'berat_tagih' => $tagih,
             'ongkir' => $ongkir,
             'biaya_cod' => $cod > 0 ? max(2000, intdiv($cod * 2 + 99, 100)) : 0,
+            'biaya_asuransi' => $nilaiBarang === null ? 0 : intdiv($nilaiBarang + 199, 200),
         ];
     }
 

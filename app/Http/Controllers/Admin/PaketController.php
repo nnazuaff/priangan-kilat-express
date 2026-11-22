@@ -102,6 +102,8 @@ class PaketController extends Controller
             'tinggi_cm' => ['nullable', 'required_with:panjang_cm,lebar_cm', 'numeric', 'gt:0', 'decimal:0,2', 'max:9999.99'],
             'layanan' => ['required', Rule::in(['reguler', 'express'])],
             'nilai_cod' => ['nullable', 'integer', 'min:0', 'max:2147483647'],
+            'asuransikan' => ['sometimes', 'boolean'],
+            'nilai_barang' => [Rule::excludeIf(fn() => !$request->boolean('asuransikan')), 'required', 'integer', 'min:1', 'max:2147483647'],
             'zona' => ['nullable', 'integer', Rule::in([1, 2, 3])],
         ], [
             'required' => ':attribute wajib diisi.',
@@ -116,6 +118,8 @@ class PaketController extends Controller
             'berat_kg.max' => 'Berat paket melampaui kapasitas kolom database.',
             'nilai_cod.min' => 'Nilai COD tidak boleh negatif.',
             'nilai_cod.max' => 'Nilai COD melampaui kapasitas kolom database.',
+            'nilai_barang.min' => 'Nilai barang harus lebih dari Rp0.',
+            'nilai_barang.max' => 'Nilai barang melampaui kapasitas kolom database.',
             'zona.in' => 'Zona manual harus 1, 2, atau 3.',
             'layanan.in' => 'Layanan harus Reguler atau Express.',
         ], [
@@ -129,6 +133,8 @@ class PaketController extends Controller
             'lebar_cm' => 'Lebar',
             'tinggi_cm' => 'Tinggi',
             'nilai_cod' => 'Nilai COD',
+            'asuransikan' => 'Pilihan asuransi',
+            'nilai_barang' => 'Nilai barang',
             'layanan' => 'Layanan',
             'zona' => 'Zona manual',
         ]);

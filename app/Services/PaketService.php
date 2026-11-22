@@ -34,6 +34,7 @@ class PaketService
             }
 
             $nilaiCod = (int) ($data['nilai_cod'] ?? 0);
+            $nilaiBarang = isset($data['nilai_barang']) ? (int) $data['nilai_barang'] : null;
             $panjang = $data['panjang_cm'] ?? null;
             $lebar = $data['lebar_cm'] ?? null;
             $tinggi = $data['tinggi_cm'] ?? null;
@@ -43,6 +44,7 @@ class PaketService
                 (int) $tarif->harga_per_kg,
                 $nilaiCod,
                 BiayaPaketService::volumeDimensi($panjang, $lebar, $tinggi),
+                $nilaiBarang,
             );
 
             $sekarang = now();
@@ -71,6 +73,8 @@ class PaketService
                 'ongkir' => $biaya['ongkir'],
                 'nilai_cod' => $nilaiCod,
                 'biaya_cod' => $biaya['biaya_cod'],
+                'nilai_barang' => $nilaiBarang,
+                'biaya_asuransi' => $biaya['biaya_asuransi'],
                 'status' => 'diterima',
                 'jumlah_gagal' => 0,
             ]);

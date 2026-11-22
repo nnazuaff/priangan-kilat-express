@@ -1,6 +1,7 @@
 <x-layouts.admin title="Struk Paket">
     @php
         $beratVolumetrik = $paket->berat_volumetrik;
+        $totalBayarLoket = $paket->total_bayar_loket;
     @endphp
     @push('styles')
         <style>
@@ -126,11 +127,15 @@
                 <dt class="text-[#667085]">Biaya COD</dt>
                 <dd class="font-bold">{{ $paket->biaya_cod === null ? 'Belum diketahui' : 'Rp'.number_format($paket->biaya_cod, 0, ',', '.') }}</dd>
             </div>
+            <div class="grid grid-cols-[145px_minmax(0,1fr)] gap-3">
+                <dt class="text-[#667085]">Biaya asuransi</dt>
+                <dd class="font-bold">Rp{{ number_format($paket->biaya_asuransi, 0, ',', '.') }}</dd>
+            </div>
         </dl>
         <div class="space-y-5 border-t border-[#667085]/25 pt-6">
             <div class="flex flex-wrap items-center justify-between gap-3 font-bold"><span>TOTAL BAYAR DI
                     LOKET</span><span
-                    class="text-2xl">{{ $paket->ongkir === null || $paket->biaya_cod === null ? 'Belum diketahui' : 'Rp'.number_format($paket->ongkir + $paket->biaya_cod, 0, ',', '.') }}</span>
+                    class="text-2xl">{{ $totalBayarLoket === null ? 'Belum diketahui' : 'Rp' . number_format($totalBayarLoket, 0, ',', '.') }}</span>
             </div>
             <div class="flex flex-wrap justify-between gap-3 text-sm"><span>Nilai COD (ditagih ke penerima)</span><span
                     class="font-bold">Rp{{ number_format($paket->nilai_cod, 0, ',', '.') }}</span></div>

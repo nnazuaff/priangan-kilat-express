@@ -46,7 +46,7 @@
 
         <section class="min-w-0" aria-labelledby="pendapatan-heading">
             <h2 id="pendapatan-heading" class="mb-3 text-xl font-bold">Pendapatan per zona</h2>
-            <p class="mb-4 text-sm text-[#667085]">Ongkos kirim + biaya COD saat transaksi, dari seluruh status paket pada periode yang sama. Nilai COD titipan tidak termasuk pendapatan.</p>
+            <p class="mb-4 text-sm text-[#667085]">Ongkos kirim, biaya COD, dan biaya asuransi saat transaksi, dari seluruh status paket pada periode yang sama. Nilai COD titipan tidak termasuk pendapatan.</p>
             <div class="overflow-x-auto rounded-lg border border-[#667085]/30 bg-white">
                 <table class="w-full min-w-110 text-left text-sm">
                     <thead class="bg-[#344054] text-white">
