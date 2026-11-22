@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\BiayaPaketService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -24,6 +25,9 @@ class Paket extends Model
         'kota_tujuan',
         'zona_manual',
         'berat_kg',
+        'panjang_cm',
+        'lebar_cm',
+        'tinggi_cm',
         'berat_tagih',
         'perlu_verifikasi',
         'layanan',
@@ -42,6 +46,9 @@ class Paket extends Model
             'tanggal_masuk' => 'date',
             'zona_manual' => 'boolean',
             'berat_kg' => 'decimal:2',
+            'panjang_cm' => 'decimal:2',
+            'lebar_cm' => 'decimal:2',
+            'tinggi_cm' => 'decimal:2',
             'perlu_verifikasi' => 'boolean',
             'disetor_pada' => 'datetime',
             'jumlah_gagal' => 'integer',
@@ -76,6 +83,13 @@ class Paket extends Model
     public function riwayat(): HasMany
     {
         return $this->hasMany(PaketRiwayat::class, 'paket_id')->latest('id');
+    }
+
+    public function getBeratVolumetrikAttribute(): ?float
+    {
+        $volume = BiayaPaketService::volumeDimensi($this->panjang_cm, $this->lebar_cm, $this->tinggi_cm);
+
+        return $volume === null ? null : $volume / BiayaPaketService::PEMBAGI_VOLUME;
     }
 
     public function getStatusLabelAttribute(): string

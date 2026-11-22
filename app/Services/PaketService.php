@@ -34,7 +34,16 @@ class PaketService
             }
 
             $nilaiCod = (int) ($data['nilai_cod'] ?? 0);
-            $biaya = BiayaPaketService::hitung((string) $data['berat_kg'], $data['layanan'], (int) $tarif->harga_per_kg, $nilaiCod);
+            $panjang = $data['panjang_cm'] ?? null;
+            $lebar = $data['lebar_cm'] ?? null;
+            $tinggi = $data['tinggi_cm'] ?? null;
+            $biaya = BiayaPaketService::hitung(
+                (string) $data['berat_kg'],
+                $data['layanan'],
+                (int) $tarif->harga_per_kg,
+                $nilaiCod,
+                BiayaPaketService::volumeDimensi($panjang, $lebar, $tinggi),
+            );
 
             $sekarang = now();
             $tanggal = $sekarang->toDateString();
@@ -52,6 +61,9 @@ class PaketService
                 'zona' => $zona,
                 'zona_manual' => $zonaManual,
                 'berat_kg' => $data['berat_kg'],
+                'panjang_cm' => $panjang,
+                'lebar_cm' => $lebar,
+                'tinggi_cm' => $tinggi,
                 'berat_tagih' => $biaya['berat_tagih'],
                 'perlu_verifikasi' => false,
                 'layanan' => $data['layanan'],

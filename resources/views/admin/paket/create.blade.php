@@ -88,7 +88,7 @@
                     @enderror
                 </div>
                 <div>
-                    <label for="berat_kg" class="mb-2 block font-bold">Berat (kg)</label>
+                    <label for="berat_kg" class="mb-2 block font-bold">Berat aktual (kg)</label>
                     <input id="berat_kg" name="berat_kg" type="number" inputmode="decimal" step="0.01"
                         min="0.01" max="999999.99" required value="{{ old('berat_kg') }}"
                         class="{{ $inputClass }}" @error('berat_kg') aria-invalid="true" @enderror>
@@ -97,6 +97,28 @@
                     @enderror
                 </div>
             </div>
+
+            <fieldset aria-describedby="dimensi-hint">
+                <legend class="font-bold">Dimensi paket (opsional)</legend>
+                <p id="dimensi-hint" class="mb-3 mt-1 text-sm text-[#667085]">Isi ketiganya jika ingin menghitung berat
+                    volumetrik. Sistem memakai berat yang lebih besar.</p>
+                <div class="grid gap-3 sm:grid-cols-3">
+                    @foreach (['panjang_cm' => 'Panjang', 'lebar_cm' => 'Lebar', 'tinggi_cm' => 'Tinggi'] as $field => $label)
+                        <div>
+                            <label for="{{ $field }}"
+                                class="mb-2 block text-sm font-medium">{{ $label }} (cm)</label>
+                            <input id="{{ $field }}" name="{{ $field }}" type="number"
+                                inputmode="decimal" min="0.01" max="9999.99" step="0.01"
+                                value="{{ old($field) }}" class="{{ $inputClass }}" data-dimensi
+                                @error($field) aria-invalid="true" aria-describedby="{{ $field }}-error" @enderror>
+                            @error($field)
+                                <p id="{{ $field }}-error" class="mt-2 text-sm text-red-700">{{ $message }}
+                                </p>
+                            @enderror
+                        </div>
+                    @endforeach
+                </div>
+            </fieldset>
 
             <div data-zona-manual @if (!$manualZona) hidden @endif>
                 <label for="zona" class="mb-2 block font-bold">Zona manual</label>
@@ -157,6 +179,10 @@
                 </p>
 
                 <dl class="mt-8 space-y-4 text-sm">
+                    <div class="flex justify-between gap-3">
+                        <dt class="text-[#667085]">Berat volumetrik</dt>
+                        <dd data-preview="volumetrik" class="font-bold">—</dd>
+                    </div>
                     <div class="flex justify-between gap-3">
                         <dt class="text-[#667085]">Berat ditagih</dt>
                         <dd data-preview="berat" class="font-bold">—</dd>

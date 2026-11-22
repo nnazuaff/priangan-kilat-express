@@ -1,4 +1,9 @@
 const rupiah = (value) => `Rp${new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(value)}`;
+const formatBerat = new Intl.NumberFormat("id-ID", {
+    maximumFractionDigits: 6,
+});
+// Gunakan perseratus cm agar ambang pembulatan sama dengan server.
+const pembagiVolume = 6_000_000_000n;
 const zonaLabels = {
     1: 'Zona 1 — Bandung Raya',
     2: 'Zona 2 — Jawa Barat lainnya',
@@ -13,6 +18,7 @@ function initializePaketForm(form) {
     const zoneLabel = form.querySelector('[data-zona-label]');
     const status = form.querySelector('[data-zona-status]');
     const tarifs = JSON.parse(form.dataset.tarifs || '{}');
+    const dimensions = [...form.querySelectorAll("[data-dimensi]")];
     let manual = form.dataset.manualZona === 'true';
     let automaticZone = null;
     let lastCheckedCity = '';
@@ -29,20 +35,72 @@ function initializePaketForm(form) {
         const rate = Number(tarifs[zone]);
         const weight = Number(form.elements.berat_kg.value);
         const cod = Number(form.elements.nilai_cod.value);
-        const express = form.elements.layanan.value === 'express';
-        const validWeight = Number.isFinite(weight) && weight > 0 && weight <= 999999.99;
+        const express = form.elements.layanan.value === "express";
+        const validWeight = form.elements.berat_kg.validity.valid && weight > 0;
         const validCod = Number.isInteger(cod) && cod >= 0 && cod <= 2147483647;
-        const chargedWeight = validWeight ? Math.max(1, Math.ceil(weight)) : null;
-        const codFee = validCod ? (cod > 0 ? Math.max(2000, Math.ceil(cod * 2 / 100)) : 0) : null;
-        const shipping = chargedWeight !== null && Number.isFinite(rate) && rate >= 0
-            ? Math.ceil(chargedWeight * rate * (express ? 1.5 : 1))
+        const usesDimensions = dimensions.some(
+            (input) => input.value !== "" || input.validity.badInput,
+        );
+        dimensions.forEach((input) => {
+            input.required = usesDimensions;
+        });
+        const validDimensions = dimensions.every(
+            (input) => input.validity.valid,
+        );
+        const volume =
+            usesDimensions && validDimensions
+                ? dimensions.reduce(
+                      (result, input) =>
+                          result *
+                          BigInt(Math.round(input.valueAsNumber * 100)),
+                      1n,
+                  )
+                : null;
+        const actualScaled = validWeight
+            ? BigInt(Math.round(weight * 100)) * (pembagiVolume / 100n)
             : null;
-        zoneLabel.textContent = zonaLabels[zone] ? `${zonaLabels[zone]}${manual ? ' (manual)' : ''}` : 'Belum ditentukan';
-        show('berat', chargedWeight === null ? '—' : `${chargedWeight} kg`);
-        show('tarif', Number.isFinite(rate) && rate >= 0 ? rupiah(rate) : '—');
-        show('layanan', express ? 'Express (+50%)' : 'Reguler');
-        show('ongkir', shipping === null ? '—' : rupiah(shipping));
-        show('cod', codFee === null ? '—' : rupiah(codFee));
+        const usesVolume =
+            volume !== null && actualScaled !== null && volume > actualScaled;
+        const basis = usesVolume ? volume : actualScaled;
+        const chargedWeight =
+            basis !== null && validDimensions
+                ? Math.max(
+                      1,
+                      Number((basis + pembagiVolume - 1n) / pembagiVolume),
+                  )
+                : null;
+        const codFee = validCod
+            ? cod > 0
+                ? Math.max(2000, Math.ceil((cod * 2) / 100))
+                : 0
+            : null;
+        const shippingEstimate =
+            chargedWeight !== null && Number.isFinite(rate) && rate >= 0
+                ? Math.ceil(chargedWeight * rate * (express ? 1.5 : 1))
+                : null;
+        const shipping =
+            shippingEstimate !== null && shippingEstimate <= 2147483647
+                ? shippingEstimate
+                : null;
+        zoneLabel.textContent = zonaLabels[zone]
+            ? `${zonaLabels[zone]}${manual ? " (manual)" : ""}`
+            : "Belum ditentukan";
+        show(
+            "volumetrik",
+            volume === null
+                ? "—"
+                : `${formatBerat.format(Number(volume) / Number(pembagiVolume))} kg`,
+        );
+        show(
+            "berat",
+            chargedWeight === null
+                ? "—"
+                : `${chargedWeight} kg (${usesVolume ? "volumetrik" : "aktual"})`,
+        );
+        show("tarif", Number.isFinite(rate) && rate >= 0 ? rupiah(rate) : "—");
+        show("layanan", express ? "Express (+50%)" : "Reguler");
+        show("ongkir", shipping === null ? "—" : rupiah(shipping));
+        show("cod", codFee === null ? "—" : rupiah(codFee));
         show('total', shipping === null || codFee === null ? '—' : rupiah(shipping + codFee));
     }
 
@@ -136,6 +194,7 @@ function initializePaketForm(form) {
     });
     manualSelect.addEventListener('change', preview);
     form.elements.berat_kg.addEventListener('input', preview);
+    dimensions.forEach((input) => input.addEventListener("input", preview));
     form.elements.nilai_cod.addEventListener('input', preview);
     form.querySelectorAll('[name="layanan"]').forEach((input) => input.addEventListener('change', preview));
     form.addEventListener('submit', () => {

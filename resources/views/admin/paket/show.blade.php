@@ -1,5 +1,6 @@
 <x-layouts.admin title="Detail Paket">
     @php
+        $beratVolumetrik = $paket->berat_volumetrik;
         $statusLabels = [
             'diterima' => 'Diterima',
             'transit' => 'Transit',
@@ -52,10 +53,20 @@
                     <dd>{{ $paket->berat_kg !== null ? number_format((float) $paket->berat_kg, 2, ',', '.') . ' kg' : 'Belum tersedia' }}
                     </dd>
                 </div>
+                @if ($beratVolumetrik !== null)
+                    <div class="grid grid-cols-[140px_minmax(0,1fr)] gap-3">
+                        <dt class="text-[#667085]">Berat volumetrik</dt>
+                        <dd>{{ number_format($beratVolumetrik, 6, ',', '.') }} kg</dd>
+                    </div>
+                @endif
                 <div class="grid grid-cols-[140px_minmax(0,1fr)] gap-3">
                     <dt class="text-[#667085]">Berat ditagih</dt>
                     <dd class="font-bold">
-                        {{ $paket->berat_tagih !== null ? $paket->berat_tagih . ' kg' : 'Belum tersedia' }}</dd>
+                        {{ $paket->berat_tagih !== null ? $paket->berat_tagih . ' kg' : 'Belum tersedia' }}
+                        @if ($beratVolumetrik !== null && $paket->berat_tagih !== null)
+                            ({{ $beratVolumetrik > (float) $paket->berat_kg ? 'volumetrik' : 'aktual' }})
+                        @endif
+                    </dd>
                 </div>
                 @if ($paket->perlu_verifikasi)
                     <div class="rounded-lg bg-amber-50 p-3 text-amber-900">

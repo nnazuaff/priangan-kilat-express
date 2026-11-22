@@ -1,4 +1,7 @@
 <x-layouts.admin title="Struk Paket">
+    @php
+        $beratVolumetrik = $paket->berat_volumetrik;
+    @endphp
     @push('styles')
         <style>
             @media print {
@@ -90,12 +93,21 @@
                 <dt class="text-[#667085]">Berat ditagih</dt>
                 <dd class="font-bold">
                     {{ $paket->berat_tagih !== null ? $paket->berat_tagih . ' kg' : 'Belum tersedia' }}
+                    @if ($beratVolumetrik !== null && $paket->berat_tagih !== null)
+                        ({{ $beratVolumetrik > (float) $paket->berat_kg ? 'volumetrik' : 'aktual' }})
+                    @endif
                     @if ($paket->berat_kg !== null)
                         <span class="font-normal">(aktual {{ number_format((float) $paket->berat_kg, 2, ',', '.') }}
                             kg)</span>
                     @endif
                 </dd>
             </div>
+            @if ($beratVolumetrik !== null)
+                <div class="grid grid-cols-[145px_minmax(0,1fr)] gap-3">
+                    <dt class="text-[#667085]">Berat volumetrik</dt>
+                    <dd>{{ number_format($beratVolumetrik, 6, ',', '.') }} kg</dd>
+                </div>
+            @endif
             @if ($paket->perlu_verifikasi)
                 <div class="text-amber-800">
                     <dt class="sr-only">Verifikasi berat</dt>
