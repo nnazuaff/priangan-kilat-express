@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Services\BiayaPaketService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -94,6 +95,11 @@ class Paket extends Model
             ->where('status_ke', 'transit')
             ->where('pelaku_peran', 'admin')
             ->where('created_at', '<', now()->subHours(72));
+    }
+
+    public function scopePerluVerifikasi(Builder $query): Builder
+    {
+        return $query->where('perlu_verifikasi', true);
     }
 
     public function getBeratVolumetrikAttribute(): ?float

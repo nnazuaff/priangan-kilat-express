@@ -293,8 +293,8 @@ test('the admin package list marks missing historical weight for verification wi
     $before = $paket->fresh()->getRawOriginal();
     $this->actingAs(User::factory()->create(['peran' => 'admin']));
 
-    $this->get('/admin/dashboard')->assertOk()->assertSee($paket->no_resi)->assertSee('Perlu verifikasi');
-    $this->get('/admin/paket')->assertOk()->assertSee('Perlu verifikasi');
+    $this->get('/admin/dashboard')->assertOk()->assertSee($paket->no_resi)->assertSee('Berat paket belum tersedia');
+    $this->get('/admin/paket')->assertOk()->assertSee('Berat paket belum tersedia');
     expect($paket->fresh()->getRawOriginal())->toBe($before);
 });
 
@@ -303,8 +303,8 @@ test('a missing imported recipient address does not add a weight verification la
     $before = $paket->fresh()->getRawOriginal();
     $this->actingAs(User::factory()->create(['peran' => 'admin']));
 
-    $this->get('/admin/dashboard')->assertOk()->assertSee($paket->no_resi)->assertDontSee('Perlu verifikasi');
-    $this->get('/admin/paket')->assertOk()->assertDontSee('Perlu verifikasi');
+    $this->get('/admin/dashboard')->assertOk()->assertSee($paket->no_resi)->assertDontSee('Berat paket belum tersedia');
+    $this->get('/admin/paket')->assertOk()->assertDontSee('Berat paket belum tersedia');
     $this->get('/admin/paket/'.$paket->id)->assertOk()
         ->assertSee($paket->penerima_telepon)->assertSee('Tidak tersedia pada data historis');
     expect($paket->fresh()->getRawOriginal())->toBe($before);

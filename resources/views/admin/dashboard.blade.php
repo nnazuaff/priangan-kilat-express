@@ -9,6 +9,7 @@
         $adaFilter =
             !empty($filters['q']) ||
             !empty($filters['status']) ||
+            !empty($filters['perlu_verifikasi']) ||
             !empty($filters['kurir_id']) ||
             !empty($filters['dari']) ||
             !empty($filters['sampai']);
@@ -33,6 +34,13 @@
     ] as $val => $label)
                 <option value="{{ $val }}" @selected(($filters['status'] ?? '') === $val)>{{ $label }}</option>
             @endforeach
+        </select>
+
+        <label for="perlu_verifikasi" class="sr-only">Verifikasi berat</label>
+        <select id="perlu_verifikasi" name="perlu_verifikasi"
+            class="rounded-lg border border-[#667085]/30 px-3 py-2 text-sm">
+            <option value="">Semua kondisi berat</option>
+            <option value="1" @selected(($filters['perlu_verifikasi'] ?? '') === '1')>Perlu verifikasi</option>
         </select>
 
         <select name="kurir_id" class="rounded-lg border border-[#667085]/30 px-3 py-2 text-sm">
