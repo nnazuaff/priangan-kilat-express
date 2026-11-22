@@ -25,7 +25,9 @@ class LaporanController extends Controller
         }
 
         return view('manajer.laporan.index', array_merge(
-            compact('mulai', 'selesai'), $laporan->periode($mulai, $selesai), ['cod' => $laporan->cod()],
+            compact('mulai', 'selesai'),
+            $laporan->periode($mulai, $selesai),
+            ['cod' => $laporan->cod(), 'performa' => $laporan->performaKurir($mulai, $selesai)],
         ));
     }
 }

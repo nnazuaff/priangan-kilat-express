@@ -91,6 +91,47 @@
         </section>
     </div>
 
+    <section class="mt-8" aria-labelledby="performa-heading">
+        <h2 id="performa-heading" class="mb-3 text-xl font-bold">Performa Kurir</h2>
+        <p class="mb-4 text-sm text-[#667085]">Dihitung per percobaan berdasarkan tanggal kurir melaporkan hasil. Kirim
+            ulang dihitung sebagai percobaan baru.</p>
+        <div class="overflow-x-auto rounded-lg border border-[#667085]/20 bg-white">
+            <table class="w-full text-sm">
+                <thead class="bg-[#F4F6FA] text-left">
+                    <tr>
+                        <th scope="col" class="p-4">Kurir</th>
+                        <th scope="col" class="p-4 text-right">Percobaan selesai</th>
+                        <th scope="col" class="p-4 text-right">Terkirim</th>
+                        <th scope="col" class="p-4 text-right">Gagal Kirim</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#667085]/20">
+                    @forelse ($performa as $row)
+                        <tr>
+                            <th scope="row" class="p-4 text-left font-medium">
+                                {{ $row['kode'] }} · {{ $row['nama'] }}
+                                @unless ($row['aktif'])
+                                    <span class="block text-xs text-[#667085]">Nonaktif</span>
+                                @endunless
+                            </th>
+                            <td class="p-4 text-right">{{ $row['percobaan'] }}</td>
+                            <td class="whitespace-nowrap p-4 text-right">
+                                {{ $row['persen_terkirim'] === null ? '—' : $row['terkirim'] . ' (' . number_format($row['persen_terkirim'], 1, ',', '.') . '%)' }}
+                            </td>
+                            <td class="whitespace-nowrap p-4 text-right">
+                                {{ $row['persen_gagal'] === null ? '—' : $row['gagal'] . ' (' . number_format($row['persen_gagal'], 1, ',', '.') . '%)' }}
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="p-8 text-center text-[#667085]">Belum ada kurir.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
+
     <section class="mt-8" aria-labelledby="cod-heading">
         <h2 id="cod-heading" class="mb-3 text-xl font-bold">Rekap COD per kurir</h2>
         <p class="mb-4 text-sm text-[#667085]">Seluruh paket COD berstatus Terkirim, tanpa batas periode laporan. Setoran sebesar nilai COD penuh; biaya COD tidak dipotong dari setoran. Kurir nonaktif tetap tercantum.</p>

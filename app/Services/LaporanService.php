@@ -4,7 +4,9 @@ namespace App\Services;
 
 use App\Models\Kurir;
 use App\Models\Paket;
+use App\Models\PaketRiwayat;
 use App\Models\TarifZona;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 class LaporanService
@@ -46,6 +48,42 @@ class LaporanService
         });
 
         return compact('pengiriman', 'pendapatan');
+    }
+
+    public function performaKurir(string $mulai, string $selesai): Collection
+    {
+        $mulaiHari = Carbon::parse($mulai)->startOfDay();
+        $selesaiHari = Carbon::parse($selesai)->endOfDay();
+        $hasil = PaketRiwayat::query()
+            ->whereNotNull('kurir_id')
+            ->where('pelaku_peran', 'kurir')
+            ->where('status_dari', 'dikirim')
+            ->whereIn('status_ke', ['terkirim', 'gagal_kirim'])
+            ->where('created_at', '>=', $mulaiHari)
+            ->where('created_at', '<=', $selesaiHari)
+            ->select('kurir_id', 'status_ke')
+            ->selectRaw('COUNT(*) as jumlah')
+            ->groupBy('kurir_id', 'status_ke')
+            ->get()
+            ->groupBy('kurir_id');
+
+        return Kurir::orderBy('kode')->get(['id', 'kode', 'nama', 'aktif'])->map(function (Kurir $kurir) use ($hasil) {
+            $jumlah = $hasil->get($kurir->id, collect())->pluck('jumlah', 'status_ke');
+            $terkirim = (int) $jumlah->get('terkirim', 0);
+            $gagal = (int) $jumlah->get('gagal_kirim', 0);
+            $percobaan = $terkirim + $gagal;
+
+            return [
+                'kode' => $kurir->kode,
+                'nama' => $kurir->nama,
+                'aktif' => $kurir->aktif,
+                'percobaan' => $percobaan,
+                'terkirim' => $terkirim,
+                'gagal' => $gagal,
+                'persen_terkirim' => $percobaan > 0 ? 100 * $terkirim / $percobaan : null,
+                'persen_gagal' => $percobaan > 0 ? 100 * $gagal / $percobaan : null,
+            ];
+        });
     }
 
     public function cod(): Collection
