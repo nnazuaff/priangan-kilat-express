@@ -102,6 +102,26 @@ class Paket extends Model
         return $query->where('perlu_verifikasi', true);
     }
 
+    public function scopeSiapDitugaskan(Builder $query): Builder
+    {
+        return $query->where(function (Builder $query) {
+            $query->where('status', 'transit')
+                ->orWhere(function (Builder $query) {
+                    $query->where('status', 'gagal_kirim')->where('jumlah_gagal', '<', 2);
+                });
+        });
+    }
+
+    public function scopeTransitTertahan(Builder $query): Builder
+    {
+        return $query->where('status', 'transit')->whereHas('riwayatTransitTertahan');
+    }
+
+    public function scopeCodTerkirim(Builder $query): Builder
+    {
+        return $query->where('status', 'terkirim')->where('nilai_cod', '>', 0);
+    }
+
     public function getBeratVolumetrikAttribute(): ?float
     {
         $volume = BiayaPaketService::volumeDimensi($this->panjang_cm, $this->lebar_cm, $this->tinggi_cm);

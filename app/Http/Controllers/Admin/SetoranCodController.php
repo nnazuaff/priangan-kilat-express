@@ -14,7 +14,7 @@ class SetoranCodController extends Controller
     {
         $data = $request->validate(['kurir_id' => 'nullable|integer|exists:kurir,id', 'setoran' => 'nullable|in:belum,sudah,semua']);
         $setoran = $data['setoran'] ?? 'belum';
-        $query = Paket::with(['kurir', 'penyetor'])->where('status', 'terkirim')->where('nilai_cod', '>', 0);
+        $query = Paket::with(['kurir', 'penyetor'])->codTerkirim();
         if (! empty($data['kurir_id'])) {
             $query->where('kurir_id', $data['kurir_id']);
         }

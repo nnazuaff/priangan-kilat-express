@@ -2,7 +2,8 @@
 
 @php
     $menus = [
-        ['label' => 'Paket', 'route' => 'admin.dashboard', 'active' => ['admin.dashboard', 'admin.paket.*']],
+        ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard'],
+        ['label' => 'Paket', 'route' => 'admin.paket.index', 'active' => 'admin.paket.*'],
         ['label' => 'Penugasan Kurir', 'route' => 'admin.penugasan.index', 'active' => 'admin.penugasan.*'],
         ['label' => 'Setoran COD', 'route' => 'admin.setoran.index', 'active' => 'admin.setoran.*'],
         ['label' => 'Pelanggan', 'route' => 'admin.pelanggan.index', 'active' => 'admin.pelanggan.*'],

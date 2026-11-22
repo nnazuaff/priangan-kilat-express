@@ -37,7 +37,7 @@
     <div data-struk-controls class="mb-6 flex flex-wrap justify-end gap-3">
         <a href="{{ route('admin.paket.show', $paket) }}"
             class="rounded-lg border border-[#667085]/30 bg-white px-6 py-3 font-bold">Detail Paket</a>
-        <a href="{{ route('admin.dashboard') }}"
+        <a href="{{ route('admin.paket.index') }}"
             class="rounded-lg border border-[#667085]/30 bg-white px-6 py-3 font-bold">Daftar Paket</a>
         <button type="button" data-print-struk
             class="rounded-lg bg-[#344054] px-8 py-3 font-bold text-white">Cetak</button>

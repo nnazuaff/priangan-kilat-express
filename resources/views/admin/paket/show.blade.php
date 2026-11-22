@@ -210,6 +210,6 @@
             </table>
         </div>
     </section>
-    <a href="{{ route('admin.dashboard') }}" class="mt-6 inline-block text-sm font-bold underline">Kembali ke daftar
+    <a href="{{ route('admin.paket.index') }}" class="mt-6 inline-block text-sm font-bold underline">Kembali ke daftar
         paket</a>
 </x-layouts.admin>

@@ -19,15 +19,7 @@ class PenugasanController extends Controller
     {
         $pakets = Paket::query()
             ->with(['pelanggan', 'kurir'])
-            ->where(function ($query) {
-                $query
-                    ->where('status', 'transit')
-                    ->orWhere(function ($query) {
-                        $query
-                            ->where('status', 'gagal_kirim')
-                            ->where('jumlah_gagal', '<', 2);
-                    });
-            })
+            ->siapDitugaskan()
             ->orderByDesc('tanggal_masuk')
             ->orderByDesc('id')
             ->paginate(10);

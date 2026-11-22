@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AkunKurirController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ImporCsvController;
 use App\Http\Controllers\Admin\KurirController;
 use App\Http\Controllers\Admin\PaketController;
@@ -68,7 +69,7 @@ Route::middleware('auth')->group(function () {
         Route::patch('/ganti-password', [PasswordController::class, 'update'])->name('password.update');
         Route::get('/impor', [ImporCsvController::class, 'index'])->name('impor.index');
         Route::post('/impor', [ImporCsvController::class, 'store'])->name('impor.store');
-        Route::get('/dashboard', [PaketController::class, 'index'])->name('dashboard');
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
         // Manajemen Paket (Route spesifik ditaruh sebelum resource)
         Route::get('/paket/cek-zona', [PaketController::class, 'cekZona'])->name('paket.cek-zona');

@@ -243,7 +243,7 @@
             <button type="submit" @disabled($pelanggans->isEmpty())
                 class="w-full rounded-lg bg-[#344054] px-5 py-3 font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">Simpan
                 &amp; Lihat Struk</button>
-            <a href="{{ route('admin.dashboard') }}" class="block text-center text-sm font-bold underline">Batal</a>
+            <a href="{{ route('admin.paket.index') }}" class="block text-center text-sm font-bold underline">Batal</a>
         </div>
     </form>
 </x-layouts.admin>

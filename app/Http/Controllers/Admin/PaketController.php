@@ -22,6 +22,7 @@ class PaketController extends Controller
             'q' => ['nullable', 'string', 'max:100'],
             'status' => ['nullable', 'in:diterima,transit,dikirim,terkirim,gagal_kirim,retur'],
             'perlu_verifikasi' => ['nullable', Rule::in(['1'])],
+            'transit_tertahan' => ['nullable', Rule::in(['1'])],
             'kurir_id' => ['nullable', 'integer', 'exists:kurir,id'],
             'dari' => ['nullable', 'date_format:Y-m-d'],
             'sampai' => ['nullable', 'date_format:Y-m-d'],
@@ -48,6 +49,10 @@ class PaketController extends Controller
             $query->perluVerifikasi();
         }
 
+        if (!empty($filters['transit_tertahan'])) {
+            $query->transitTertahan();
+        }
+
         if (!empty($filters['kurir_id'])) {
             $query->where('kurir_id', $filters['kurir_id']);
         }
@@ -67,7 +72,7 @@ class PaketController extends Controller
 
         $kurirs = \App\Models\Kurir::orderBy('kode')->get(['id', 'kode', 'nama']);
 
-        return view('admin.dashboard', compact('pakets', 'kurirs', 'filters'));
+        return view('admin.paket.index', compact('pakets', 'kurirs', 'filters'));
     }
 
     public function create(): View
