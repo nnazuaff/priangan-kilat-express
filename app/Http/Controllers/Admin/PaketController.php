@@ -26,7 +26,8 @@ class PaketController extends Controller
             'sampai' => ['nullable', 'date_format:Y-m-d'],
         ]);
 
-        $query = Paket::with(['pelanggan', 'kurir']);
+        $query = Paket::with(['pelanggan', 'kurir'])
+            ->withExists('riwayatTransitTertahan as transit_tertahan');
 
         if (!empty($filters['q'])) {
             $q = trim($filters['q']);
@@ -148,6 +149,7 @@ class PaketController extends Controller
     public function show(Paket $paket): View
     {
         $paket->load(['pelanggan', 'kurir', 'pembuat', 'riwayat.user']);
+        $paket->loadExists('riwayatTransitTertahan as transit_tertahan');
 
         return view('admin.paket.show', compact('paket'));
     }

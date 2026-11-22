@@ -87,6 +87,15 @@ class Paket extends Model
         return $this->hasMany(PaketRiwayat::class, 'paket_id')->latest('id');
     }
 
+    public function riwayatTransitTertahan(): HasMany
+    {
+        return $this->hasMany(PaketRiwayat::class, 'paket_id')
+            ->where('status_dari', 'diterima')
+            ->where('status_ke', 'transit')
+            ->where('pelaku_peran', 'admin')
+            ->where('created_at', '<', now()->subHours(72));
+    }
+
     public function getBeratVolumetrikAttribute(): ?float
     {
         $volume = BiayaPaketService::volumeDimensi($this->panjang_cm, $this->lebar_cm, $this->tinggi_cm);

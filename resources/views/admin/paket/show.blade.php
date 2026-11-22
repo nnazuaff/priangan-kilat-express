@@ -13,8 +13,13 @@
     @endphp
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <p class="text-xl font-bold">{{ $paket->no_resi }}</p>
-        <span
-            class="rounded-full px-5 py-2 text-sm font-bold {{ $paket->status_badge_class }}">{{ $paket->status_label }}</span>
+        <div class="flex flex-wrap items-center gap-2">
+            <span
+                class="rounded-full px-5 py-2 text-sm font-bold {{ $paket->status_badge_class }}">{{ $paket->status_label }}</span>
+            @if ($paket->status === 'transit' && $paket->transit_tertahan)
+                <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900">Transit lebih dari 3 hari</span>
+            @endif
+        </div>
     </div>
 
     <div class="grid items-start gap-6 xl:grid-cols-2">

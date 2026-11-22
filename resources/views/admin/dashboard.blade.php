@@ -97,6 +97,9 @@
                                 class="inline-block whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold {{ $paket->status_badge_class }}">
                                 {{ $paket->status_label }}
                             </span>
+                            @if ($paket->status === 'transit' && $paket->transit_tertahan)
+                                <p class="mt-2 text-xs font-bold text-amber-900">Transit lebih dari 3 hari</p>
+                            @endif
                         </td>
                         <td class="px-4 py-4">{{ $paket->kurir?->nama ?? '—' }}</td>
                         <td class="px-4 py-4">
