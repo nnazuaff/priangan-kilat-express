@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cek Resi — Priangan Kilat Express</title>
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 

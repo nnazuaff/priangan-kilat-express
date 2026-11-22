@@ -7,37 +7,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }} - Priangan Kilat Express</title>
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
 
 <body class="bg-[#F4F6FA] font-sans text-[#344054]">
-    <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-4">Langsung ke konten</a>
+    <a href="#konten"
+        class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-4">Langsung
+        ke konten</a>
     <header class="border-b border-[#667085]/20 bg-white p-4 lg:hidden">
         <div class="flex items-center justify-between gap-4">
-            <a href="{{ route($dashboard) }}" class="font-bold">Priangan Kilat Express</a>
-            <span class="text-sm">{{ $role }}</span>
+            <a href="{{ route($dashboard) }}" class="flex min-h-11 min-w-0 items-center rounded-lg">
+                <img src="{{ asset('images/pke-horizontal.webp') }}" alt="Priangan Kilat Express" width="720"
+                    height="238" class="h-auto w-36 max-w-full">
+            </a>
+            <span class="shrink-0 text-sm">{{ $role }}</span>
         </div>
         <details class="mt-3">
-            <summary class="min-h-11 cursor-pointer rounded-lg bg-[#F4F6FA] px-4 py-3 font-medium">Menu {{ $role }}</summary>
+            <summary class="min-h-11 cursor-pointer rounded-lg bg-[#F4F6FA] px-4 py-3 font-medium">Menu
+                {{ $role }}</summary>
             <nav aria-label="Menu {{ $role }} seluler" class="mt-3 grid gap-2 sm:grid-cols-2">
                 @foreach ($menus as $menu)
-                    <a href="{{ route($menu['route']) }}"
-                        @if (request()->routeIs(...(array) $menu['active'])) aria-current="page" @endif
+                    <a href="{{ route($menu['route']) }}" @if (request()->routeIs(...(array) $menu['active'])) aria-current="page" @endif
                         class="rounded-lg px-4 py-3 hover:bg-[#F4F6FA] aria-[current=page]:bg-[#344054] aria-[current=page]:text-white">{{ $menu['label'] }}</a>
                 @endforeach
             </nav>
             <form method="POST" action="{{ route('logout') }}" class="mt-3 border-t border-gray-200 pt-3">
                 @csrf
-                <button type="submit" class="min-h-11 px-4 font-medium text-red-700">Logout · {{ auth()->user()->nama }}</button>
+                <button type="submit" class="min-h-11 px-4 font-medium text-red-700">Logout ·
+                    {{ auth()->user()->nama }}</button>
             </form>
         </details>
     </header>
     <div class="flex min-h-screen">
-        <aside class="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto border-r border-[#667085]/20 bg-white px-5 py-6 lg:flex xl:w-81">
-            <a href="{{ route($dashboard) }}"
-                class="flex min-h-14 items-center justify-center rounded-full bg-[#344054] px-4 text-lg font-bold text-white">
-                Priangan Kilat Express
+        <aside
+            class="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto border-r border-[#667085]/20 bg-white px-5 py-6 lg:flex xl:w-81">
+            <a href="{{ route($dashboard) }}" class="flex min-h-14 shrink-0 items-center justify-center rounded-lg">
+                <img src="{{ asset('images/pke-horizontal.webp') }}" alt="Priangan Kilat Express" width="720"
+                    height="238" class="h-auto w-52 max-w-full">
             </a>
 
             <nav aria-label="Menu {{ $role }}" class="my-8 space-y-2 xl:px-4">
@@ -48,12 +56,13 @@
                     @endphp
 
                     @if (Route::has($menuRoute))
-                        <a href="{{ route($menuRoute) }}" @if (request()->routeIs(...$menuActive)) aria-current="page" @endif @class([
-                            'block rounded-lg px-4 py-3 font-medium',
-                            'bg-[#344054] text-white' => request()->routeIs(...$menuActive),
-                            'bg-[#667085]/10 hover:bg-[#667085]/20' => !request()->routeIs(
-                                ...$menuActive),
-                        ])>
+                        <a href="{{ route($menuRoute) }}" @if (request()->routeIs(...$menuActive)) aria-current="page" @endif
+                            @class([
+                                'block rounded-lg px-4 py-3 font-medium',
+                                'bg-[#344054] text-white' => request()->routeIs(...$menuActive),
+                                'bg-[#667085]/10 hover:bg-[#667085]/20' => !request()->routeIs(
+                                    ...$menuActive),
+                            ])>
                             {{ $menu['label'] }}
                         </a>
                     @else

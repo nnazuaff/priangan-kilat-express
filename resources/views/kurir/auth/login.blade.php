@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#344054">
     <title>Login Kurir - Priangan Kilat Express</title>
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <x-kurir.styles />
 </head>
 <body class="k-app">
     <main class="k-auth">
-        <a href="{{ url('/') }}" class="k-brand k-auth-brand"><span class="k-brand-mark"><x-kurir.icon name="package" /></span><span><strong>Priangan Kilat Express</strong><small>Pengantaran dalam genggaman</small></span></a>
+        <a href="{{ url('/') }}" class="k-brand k-auth-brand">
+            <img src="{{ asset('images/pke-logo.webp') }}" alt="" width="40" height="40" class="k-brand-mark">
+            <span><strong>Priangan Kilat Express</strong><small>Pengantaran dalam genggaman</small></span>
+        </a>
         <section class="k-auth-panel">
             <h1>Login Kurir</h1><p class="k-subtitle">Masuk untuk melihat tugas pengantaran dan setoran COD kamu.</p>
             <form method="POST" action="{{ route('kurir.login.store') }}" class="k-form">
