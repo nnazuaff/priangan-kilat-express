@@ -17,7 +17,8 @@
             <span
                 class="rounded-full px-5 py-2 text-sm font-bold {{ $paket->status_badge_class }}">{{ $paket->status_label }}</span>
             @if ($paket->status === 'transit' && $paket->transit_tertahan)
-                <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900">Transit lebih dari 3 hari</span>
+                <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900">Transit lebih dari 3
+                    hari</span>
             @endif
         </div>
     </div>
@@ -40,7 +41,8 @@
                 </div>
                 <div class="grid grid-cols-[140px_minmax(0,1fr)] gap-3">
                     <dt class="text-[#667085]">Alamat penerima</dt>
-                    <dd class="wrap-break-word">{{ $paket->penerima_alamat ?? 'Tidak tersedia pada data historis' }}</dd>
+                    <dd class="wrap-break-word">{{ $paket->penerima_alamat ?? 'Tidak tersedia pada data historis' }}
+                    </dd>
                 </div>
                 <div class="grid grid-cols-[140px_minmax(0,1fr)] gap-3">
                     <dt class="text-[#667085]">Kota tujuan</dt>
@@ -123,10 +125,14 @@
                     <p class="rounded-lg bg-[#F4F6FA] p-4 text-sm">Status {{ $paket->status_label }} bersifat final.
                     </p>
                 @elseif ($paket->status === 'transit')
-                    <p class="rounded-lg bg-[#F4F6FA] p-4 text-sm">Paket menunggu penugasan kepada kurir.</p><a href="{{ route('admin.penugasan.create', $paket) }}" class="mt-4 inline-block rounded-lg bg-[#344054] px-5 py-3 font-bold text-white">Tugaskan Kurir</a>
+                    <p class="rounded-lg bg-[#F4F6FA] p-4 text-sm">Paket menunggu penugasan kepada kurir.</p><a
+                        href="{{ route('admin.penugasan.create', $paket) }}"
+                        class="mt-4 inline-block rounded-lg bg-[#344054] px-5 py-3 font-bold text-white">Tugaskan
+                        Kurir</a>
                 @elseif ($paket->status === 'gagal_kirim')
                     <p class="rounded-lg bg-[#F4F6FA] p-4 text-sm">Paket dapat dikirim ulang melalui penugasan kepada
-                        kurir.</p><a href="{{ route('admin.penugasan.create', $paket) }}" class="mt-4 inline-block rounded-lg bg-[#344054] px-5 py-3 font-bold text-white">Kirim Ulang</a>
+                        kurir.</p><a href="{{ route('admin.penugasan.create', $paket) }}"
+                        class="mt-4 inline-block rounded-lg bg-[#344054] px-5 py-3 font-bold text-white">Kirim Ulang</a>
                 @else
                     <p class="rounded-lg bg-[#F4F6FA] p-4 text-sm">Paket sedang dibawa kurir. Hasil pengiriman
                         dilaporkan oleh kurir yang ditugaskan.</p>
@@ -141,15 +147,21 @@
                 <dl class="space-y-3 text-sm">
                     <div class="flex justify-between gap-3">
                         <dt>Tarif per kg</dt>
-                        <dd class="font-bold">{{ $paket->tarif_per_kg === null ? 'Belum diketahui' : 'Rp'.number_format($paket->tarif_per_kg, 0, ',', '.') }}</dd>
+                        <dd class="font-bold">
+                            {{ $paket->tarif_per_kg === null ? 'Belum diketahui' : 'Rp' . number_format($paket->tarif_per_kg, 0, ',', '.') }}
+                        </dd>
                     </div>
                     <div class="flex justify-between gap-3">
                         <dt>Ongkos kirim</dt>
-                        <dd class="font-bold">{{ $paket->ongkir === null ? 'Belum diketahui' : 'Rp'.number_format($paket->ongkir, 0, ',', '.') }}</dd>
+                        <dd class="font-bold">
+                            {{ $paket->ongkir === null ? 'Belum diketahui' : 'Rp' . number_format($paket->ongkir, 0, ',', '.') }}
+                        </dd>
                     </div>
                     <div class="flex justify-between gap-3">
                         <dt>Biaya COD</dt>
-                        <dd class="font-bold">{{ $paket->biaya_cod === null ? 'Belum diketahui' : 'Rp'.number_format($paket->biaya_cod, 0, ',', '.') }}</dd>
+                        <dd class="font-bold">
+                            {{ $paket->biaya_cod === null ? 'Belum diketahui' : 'Rp' . number_format($paket->biaya_cod, 0, ',', '.') }}
+                        </dd>
                     </div>
                     <div class="flex justify-between gap-3">
                         <dt>Biaya asuransi</dt>
@@ -198,7 +210,10 @@
                                         class="font-bold">{{ $statusLabels[$riwayat->status_ke] ?? $riwayat->status_ke }}</span>
                                 @endif
                             </td>
-                            <td class="px-4 py-4">{{ ucfirst($riwayat->pelaku_peran) }} @if ($riwayat->user) ({{ $riwayat->user->nama }}) @endif</td>
+                            <td class="px-4 py-4">{{ ucfirst($riwayat->pelaku_peran) }} @if ($riwayat->user)
+                                    ({{ $riwayat->user->nama }})
+                                @endif
+                            </td>
                             <td class="max-w-sm wrap-break-word px-4 py-4">{{ $riwayat->catatan ?? '—' }}</td>
                         </tr>
                     @empty
@@ -210,6 +225,7 @@
             </table>
         </div>
     </section>
-    <a href="{{ route('admin.paket.index') }}" class="mt-6 inline-block text-sm font-bold underline">Kembali ke daftar
+    <a href="{{ route('admin.paket.index') }}" class="mt-6 inline-block text-sm font-bold underline">Kembali ke
+        daftar
         paket</a>
 </x-layouts.admin>

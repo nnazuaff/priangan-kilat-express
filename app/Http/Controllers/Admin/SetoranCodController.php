@@ -15,7 +15,7 @@ class SetoranCodController extends Controller
         $data = $request->validate(['kurir_id' => 'nullable|integer|exists:kurir,id', 'setoran' => 'nullable|in:belum,sudah,semua']);
         $setoran = $data['setoran'] ?? 'belum';
         $query = Paket::with(['kurir', 'penyetor'])->codTerkirim();
-        if (! empty($data['kurir_id'])) {
+        if (!empty($data['kurir_id'])) {
             $query->where('kurir_id', $data['kurir_id']);
         }
         if ($setoran === 'belum') {
@@ -35,6 +35,6 @@ class SetoranCodController extends Controller
     {
         $service->catat($paket, $request->user());
 
-        return redirect()->route('admin.setoran.index')->with('success', 'Seluruh nilai COD paket '.$paket->no_resi.' berhasil dicatat sudah disetor.');
+        return redirect()->route('admin.setoran.index')->with('success', 'Seluruh nilai COD paket ' . $paket->no_resi . ' berhasil dicatat sudah disetor.');
     }
 }

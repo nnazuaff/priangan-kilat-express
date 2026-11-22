@@ -22,7 +22,7 @@ use App\Http\Middleware\EnsurePasswordChanged;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => view('welcome'));
+Route::get('/', fn() => view('welcome'));
 
 Route::get('/cek-resi', [CekResiController::class, 'index'])->name('cek-resi');
 
@@ -59,7 +59,7 @@ Route::middleware('auth')->group(function () {
     // Logout Global
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 
-    require __DIR__.'/manajer.php';
+    require __DIR__ . '/manajer.php';
 
     Route::prefix('admin')->name('admin.')->middleware(EnsureAdmin::class)->group(function () {
         Route::get('/setoran', [SetoranCodController::class, 'index'])->name('setoran.index');

@@ -10,7 +10,9 @@ use Illuminate\Validation\ValidationException;
 
 class PaketService
 {
-    public function __construct(private PusatWilayahService $wilayah) {}
+    public function __construct(private PusatWilayahService $wilayah)
+    {
+    }
 
     public function buat(array $data, User $pelaku): Paket
     {
@@ -18,7 +20,7 @@ class PaketService
         $zonaManual = $zonaApi === null;
         $zona = $zonaApi ?? (isset($data['zona']) ? (int) $data['zona'] : null);
 
-        if (! in_array($zona, [1, 2, 3], true)) {
+        if (!in_array($zona, [1, 2, 3], true)) {
             throw ValidationException::withMessages([
                 'zona' => 'Zona tidak tersedia dari layanan. Pilih zona secara manual untuk melanjutkan.',
             ]);
@@ -27,7 +29,7 @@ class PaketService
         return DB::transaction(function () use ($data, $pelaku, $zona, $zonaManual) {
             $tarif = TarifZona::find($zona);
 
-            if (! $tarif || $tarif->harga_per_kg < 0) {
+            if (!$tarif || $tarif->harga_per_kg < 0) {
                 throw ValidationException::withMessages([
                     'zona' => 'Tarif zona belum tersedia. Tarif harus disiapkan sebelum paket disimpan.',
                 ]);
@@ -99,7 +101,7 @@ class PaketService
             $boleh = ($tujuan === 'transit' && $terkunci->status === 'diterima')
                 || ($tujuan === 'retur' && $terkunci->status === 'gagal_kirim' && $terkunci->jumlah_gagal === 2);
 
-            if (! $boleh) {
+            if (!$boleh) {
                 throw ValidationException::withMessages([
                     'status' => 'Perubahan status ditolak. Transit hanya dari Diterima; Retur hanya setelah dua kali Gagal Kirim. Status final tidak dapat diubah.',
                 ]);

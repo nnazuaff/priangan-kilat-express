@@ -1,31 +1,32 @@
-const rupiah = (value) => `Rp${new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(value)}`;
+const rupiah = (value) =>
+    `Rp${new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(value)}`;
 const formatBerat = new Intl.NumberFormat("id-ID", {
     maximumFractionDigits: 6,
 });
 // Gunakan perseratus cm agar ambang pembulatan sama dengan server.
 const pembagiVolume = 6_000_000_000n;
 const zonaLabels = {
-    1: 'Zona 1 — Bandung Raya',
-    2: 'Zona 2 — Jawa Barat lainnya',
-    3: 'Zona 3 — Luar Jawa Barat',
+    1: "Zona 1 — Bandung Raya",
+    2: "Zona 2 — Jawa Barat lainnya",
+    3: "Zona 3 — Luar Jawa Barat",
 };
 
 function initializePaketForm(form) {
     const city = form.elements.kota_tujuan;
     const manualSelect = form.elements.zona;
-    const manualContainer = form.querySelector('[data-zona-manual]');
-    const checkButton = form.querySelector('[data-cek-zona]');
-    const zoneLabel = form.querySelector('[data-zona-label]');
-    const status = form.querySelector('[data-zona-status]');
-    const tarifs = JSON.parse(form.dataset.tarifs || '{}');
+    const manualContainer = form.querySelector("[data-zona-manual]");
+    const checkButton = form.querySelector("[data-cek-zona]");
+    const zoneLabel = form.querySelector("[data-zona-label]");
+    const status = form.querySelector("[data-zona-status]");
+    const tarifs = JSON.parse(form.dataset.tarifs || "{}");
     const dimensions = [...form.querySelectorAll("[data-dimensi]")];
     const insurance = form.elements.asuransikan;
     const itemValue = form.elements.nilai_barang;
     const itemValueContainer = form.querySelector("[data-nilai-barang]");
-    let manual = form.dataset.manualZona === 'true';
+    let manual = form.dataset.manualZona === "true";
     let automaticZone = null;
-    let lastCheckedCity = '';
-    let checkingCity = '';
+    let lastCheckedCity = "";
+    let checkingCity = "";
     let version = 0;
     let controller = null;
 
@@ -137,96 +138,115 @@ function initializePaketForm(form) {
         controller?.abort();
         controller = null;
         automaticZone = null;
-        checkingCity = '';
-        lastCheckedCity = '';
+        checkingCity = "";
+        lastCheckedCity = "";
         manual = false;
-        manualSelect.value = '';
+        manualSelect.value = "";
         manualSelect.disabled = true;
         manualSelect.required = false;
         manualContainer.hidden = true;
         checkButton.disabled = false;
-        checkButton.textContent = 'Cek Zona';
-        status.textContent = city.value.trim() ? 'Kota berubah. Cek zona pengiriman kembali.' : 'Isi kota tujuan untuk mengecek zona pengiriman.';
+        checkButton.textContent = "Cek Zona";
+        status.textContent = city.value.trim()
+            ? "Kota berubah. Cek zona pengiriman kembali."
+            : "Isi kota tujuan untuk mengecek zona pengiriman.";
         preview();
     }
 
     async function checkZone() {
         const requestedCity = city.value.trim();
         if (!requestedCity) {
-            status.textContent = 'Isi kota tujuan terlebih dahulu.';
+            status.textContent = "Isi kota tujuan terlebih dahulu.";
             city.focus();
             return;
         }
-        if (checkingCity === requestedCity || requestedCity === lastCheckedCity) return;
+        if (checkingCity === requestedCity || requestedCity === lastCheckedCity)
+            return;
         controller?.abort();
         controller = new AbortController();
         const requestVersion = ++version;
         checkingCity = requestedCity;
         checkButton.disabled = true;
-        checkButton.textContent = 'Memeriksa…';
-        status.textContent = 'Mengecek zona pengiriman…';
+        checkButton.textContent = "Memeriksa…";
+        status.textContent = "Mengecek zona pengiriman…";
         const url = new URL(form.dataset.zonaUrl, window.location.origin);
-        url.searchParams.set('kota', requestedCity);
+        url.searchParams.set("kota", requestedCity);
         try {
             const response = await fetch(url, {
-                headers: { Accept: 'application/json' },
-                credentials: 'same-origin',
+                headers: { Accept: "application/json" },
+                credentials: "same-origin",
                 signal: controller.signal,
             });
-            if (!response.ok) throw new Error('Zone lookup failed');
+            if (!response.ok) throw new Error("Zone lookup failed");
             const result = await response.json();
-            if (requestVersion !== version || city.value.trim() !== requestedCity) return;
+            if (
+                requestVersion !== version ||
+                city.value.trim() !== requestedCity
+            )
+                return;
             lastCheckedCity = requestedCity;
-            if (result.zona !== null && [1, 2, 3].includes(Number(result.zona))) {
+            if (
+                result.zona !== null &&
+                [1, 2, 3].includes(Number(result.zona))
+            ) {
                 automaticZone = Number(result.zona);
                 manual = false;
-                manualSelect.value = '';
+                manualSelect.value = "";
                 manualSelect.disabled = true;
                 manualSelect.required = false;
                 manualContainer.hidden = true;
-                status.textContent = result.pesan || 'Zona otomatis dari Pusat Wilayah.';
+                status.textContent =
+                    result.pesan || "Zona otomatis dari Pusat Wilayah.";
                 preview();
             } else {
-                enableManual(result.pesan || 'Zona tidak ditemukan. Pilih zona secara manual.');
+                enableManual(
+                    result.pesan ||
+                        "Zona tidak ditemukan. Pilih zona secara manual.",
+                );
             }
         } catch (error) {
-            if (error.name === 'AbortError' || requestVersion !== version) return;
-            enableManual('Zona belum dapat diperiksa. Pilih zona manual; sistem akan mengecek kembali saat disimpan.');
+            if (error.name === "AbortError" || requestVersion !== version)
+                return;
+            enableManual(
+                "Zona belum dapat diperiksa. Pilih zona manual; sistem akan mengecek kembali saat disimpan.",
+            );
         } finally {
             if (requestVersion === version) {
-                checkingCity = '';
+                checkingCity = "";
                 checkButton.disabled = false;
-                checkButton.textContent = 'Cek Zona';
+                checkButton.textContent = "Cek Zona";
             }
         }
     }
 
-    city.addEventListener('input', resetCity);
-    city.addEventListener('change', checkZone);
-    city.addEventListener('blur', () => {
+    city.addEventListener("input", resetCity);
+    city.addEventListener("change", checkZone);
+    city.addEventListener("blur", () => {
         if (city.value.trim()) checkZone();
     });
-    checkButton.addEventListener('click', () => {
-        lastCheckedCity = '';
+    checkButton.addEventListener("click", () => {
+        lastCheckedCity = "";
         checkZone();
     });
-    manualSelect.addEventListener('change', preview);
-    form.elements.berat_kg.addEventListener('input', preview);
+    manualSelect.addEventListener("change", preview);
+    form.elements.berat_kg.addEventListener("input", preview);
     dimensions.forEach((input) => input.addEventListener("input", preview));
-    form.elements.nilai_cod.addEventListener('input', preview);
+    form.elements.nilai_cod.addEventListener("input", preview);
     insurance.addEventListener("change", preview);
     itemValue.addEventListener("input", preview);
-    form.querySelectorAll('[name="layanan"]').forEach((input) => input.addEventListener('change', preview));
-    form.addEventListener('submit', () => {
+    form.querySelectorAll('[name="layanan"]').forEach((input) =>
+        input.addEventListener("change", preview),
+    );
+    form.addEventListener("submit", () => {
         const submit = form.querySelector('[type="submit"]');
         submit.disabled = true;
-        submit.textContent = 'Menyimpan…';
+        submit.textContent = "Menyimpan…";
     });
     preview();
     if (city.value.trim() && !manual) checkZone();
 }
 
-document.querySelectorAll('[data-paket-form]').forEach(initializePaketForm);
-document.querySelectorAll('[data-print-struk]').forEach((button) => {
-    button.addEventListener('click', () => window.print());
+document.querySelectorAll("[data-paket-form]").forEach(initializePaketForm);
+document.querySelectorAll("[data-print-struk]").forEach((button) => {
+    button.addEventListener("click", () => window.print());
 });

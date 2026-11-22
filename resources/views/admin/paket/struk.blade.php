@@ -117,15 +117,21 @@
             @endif
             <div class="grid grid-cols-[145px_minmax(0,1fr)] gap-3">
                 <dt class="text-[#667085]">Tarif per kg</dt>
-                <dd class="font-bold">{{ $paket->tarif_per_kg === null ? 'Belum diketahui' : 'Rp'.number_format($paket->tarif_per_kg, 0, ',', '.') }}</dd>
+                <dd class="font-bold">
+                    {{ $paket->tarif_per_kg === null ? 'Belum diketahui' : 'Rp' . number_format($paket->tarif_per_kg, 0, ',', '.') }}
+                </dd>
             </div>
             <div class="grid grid-cols-[145px_minmax(0,1fr)] gap-3">
                 <dt class="text-[#667085]">Ongkos kirim</dt>
-                <dd class="font-bold">{{ $paket->ongkir === null ? 'Belum diketahui' : 'Rp'.number_format($paket->ongkir, 0, ',', '.') }}</dd>
+                <dd class="font-bold">
+                    {{ $paket->ongkir === null ? 'Belum diketahui' : 'Rp' . number_format($paket->ongkir, 0, ',', '.') }}
+                </dd>
             </div>
             <div class="grid grid-cols-[145px_minmax(0,1fr)] gap-3">
                 <dt class="text-[#667085]">Biaya COD</dt>
-                <dd class="font-bold">{{ $paket->biaya_cod === null ? 'Belum diketahui' : 'Rp'.number_format($paket->biaya_cod, 0, ',', '.') }}</dd>
+                <dd class="font-bold">
+                    {{ $paket->biaya_cod === null ? 'Belum diketahui' : 'Rp' . number_format($paket->biaya_cod, 0, ',', '.') }}
+                </dd>
             </div>
             <div class="grid grid-cols-[145px_minmax(0,1fr)] gap-3">
                 <dt class="text-[#667085]">Biaya asuransi</dt>
