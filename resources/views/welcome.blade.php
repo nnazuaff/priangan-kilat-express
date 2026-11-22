@@ -9,7 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="flex min-h-dvh items-center justify-centerw bg-[#F4F6FA] p-5 font-sans text-[#344054]">
+<body class="flex min-h-dvh items-center justify-center bg-[#F4F6FA] p-5 font-sans text-[#344054]">
     <main class="w-full max-w-lg rounded-2xl border border-[#667085]/20 bg-white p-6 sm:p-10">
         <h1>
             <img src="{{ asset('images/pke-horizontal.webp') }}" alt="Priangan Kilat Express" width="720"
