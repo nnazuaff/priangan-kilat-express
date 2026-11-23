@@ -112,6 +112,8 @@ Password di atas berlaku untuk akun yang baru dibuat. Seeder hanya membuat akun 
 - **Seeder Tarif Awal & Akun Staf:** `database/seeders/DatabaseSeeder.php`
 - **Seeder Data Demo (20 Paket KUR-02):** `database/seeders/DemoSeeder.php`
   - Perintah eksekusi: `php artisan db:seed --class=DemoSeeder`
+- **Seeder Transit Lebih dari 3 Hari:** `database/seeders/TransitTertahanSeeder.php`
+  - Perintah eksekusi: `php artisan db:seed --class=TransitTertahanSeeder`
 
 ## Keputusan Anda
 
