@@ -154,7 +154,7 @@
             <section class="mt-8">
                 <h2 class="mb-3 text-xl font-bold">Riwayat Status</h2>
                 <div class="overflow-x-auto rounded-lg border border-[#667085]/30">
-                    <table class="w-full min-w-[450px] text-left text-sm">
+                    <table class="w-full min-w-112.5 text-left text-sm">
                         <thead class="bg-[#344054] text-white">
                             <tr>
                                 <th class="p-4 font-medium">Waktu</th>
