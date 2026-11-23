@@ -11,7 +11,9 @@
                     autocomplete="{{ $name === 'current_password' ? 'current-password' : 'new-password' }}"
                     class="w-full rounded-lg border border-[#667085]/30 px-4 py-3"
                     @error($name) aria-invalid="true" @enderror>
-                @error($name)<p class="mt-2 text-sm text-red-700">{{ $message }}</p>@enderror
+                @error($name)
+                    <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
+                @enderror
             </div>
         @endforeach
         <p class="text-sm text-[#667085]">Password baru minimal 8 karakter dan berbeda dari password saat ini.</p>

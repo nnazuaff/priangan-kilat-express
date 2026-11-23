@@ -2,7 +2,11 @@
 
 @php
     $menus = [
-        ['label' => 'Laporan', 'route' => 'manajer.laporan.index', 'active' => ['manajer.dashboard', 'manajer.laporan.*']],
+        [
+            'label' => 'Laporan',
+            'route' => 'manajer.laporan.index',
+            'active' => ['manajer.dashboard', 'manajer.laporan.*'],
+        ],
         ['label' => 'Tarif', 'route' => 'manajer.tarif.index', 'active' => 'manajer.tarif.*'],
         ['label' => 'Pelanggan', 'route' => 'manajer.pelanggan.index', 'active' => 'manajer.pelanggan.*'],
         ['label' => 'Kurir', 'route' => 'manajer.kurir.index', 'active' => 'manajer.kurir.*'],

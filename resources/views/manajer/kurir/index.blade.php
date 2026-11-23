@@ -1,5 +1,6 @@
 <x-layouts.manajer title="Data Kurir">
-    <p class="mb-6 text-sm text-[#667085]">Lihat kontak, status keaktifan, dan paket yang sedang dibawa kurir. Perubahan data dan akun dikelola oleh Admin.</p>
+    <p class="mb-6 text-sm text-[#667085]">Lihat kontak, status keaktifan, dan paket yang sedang dibawa kurir. Perubahan
+        data dan akun dikelola oleh Admin.</p>
 
     <form method="GET" action="{{ route('manajer.kurir.index') }}"
         class="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-[#667085]/30 bg-white p-4">
@@ -10,11 +11,13 @@
         </div>
         <button type="submit" class="rounded-lg bg-[#344054] px-5 py-3 font-bold text-white">Cari</button>
         @if ($q !== '')
-            <a href="{{ route('manajer.kurir.index') }}" class="px-3 py-3 text-sm font-medium underline">Hapus pencarian</a>
+            <a href="{{ route('manajer.kurir.index') }}" class="px-3 py-3 text-sm font-medium underline">Hapus
+                pencarian</a>
         @endif
     </form>
 
-    <p class="mb-4 text-sm text-[#667085]">{{ number_format($kurirs->total(), 0, ',', '.') }} kurir{{ $q !== '' ? ' ditemukan' : ' tercatat' }}. Kurir nonaktif tetap ditampilkan.</p>
+    <p class="mb-4 text-sm text-[#667085]">{{ number_format($kurirs->total(), 0, ',', '.') }}
+        kurir{{ $q !== '' ? ' ditemukan' : ' tercatat' }}. Kurir nonaktif tetap ditampilkan.</p>
     <div class="overflow-x-auto rounded-lg border border-[#667085]/30 bg-white">
         <table class="w-full min-w-190 text-left text-sm">
             <thead class="bg-[#344054] text-white">
@@ -42,7 +45,11 @@
                         <td class="whitespace-nowrap px-4 py-4">{{ $kurir->paket_dikirim_count }} / 20</td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-4 py-10 text-center text-[#667085]">{{ $q !== '' ? 'Tidak ada kurir yang cocok. Coba kode atau nama lain.' : 'Belum ada data kurir.' }}</td></tr>
+                    <tr>
+                        <td colspan="5" class="px-4 py-10 text-center text-[#667085]">
+                            {{ $q !== '' ? 'Tidak ada kurir yang cocok. Coba kode atau nama lain.' : 'Belum ada data kurir.' }}
+                        </td>
+                    </tr>
                 @endforelse
             </tbody>
         </table>

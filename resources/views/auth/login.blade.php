@@ -12,8 +12,8 @@
 
 <body class="flex min-h-screen items-center justify-center bg-[#F4F6FA] p-6 font-sans text-[#344054]">
     <main class="w-full max-w-xl rounded-lg border border-[#667085]/20 bg-white px-8 py-12">
-        <img src="{{ asset('images/pke-horizontal.webp') }}" alt="Priangan Kilat Express"
-            width="720" height="238" class="mx-auto mb-5 h-auto w-52 max-w-full">
+        <img src="{{ asset('images/pke-horizontal.webp') }}" alt="Priangan Kilat Express" width="720" height="238"
+            class="mx-auto mb-5 h-auto w-52 max-w-full">
 
         <h1 class="text-center text-2xl font-bold">
             Login ke Dashboard
