@@ -175,10 +175,11 @@ Butir 12–14 pada Lampiran A menyebut APK. Klaim **Ya (web)** merujuk pada fung
    - Dokumentasi Resmi Laravel 13 (Routing, Eloquent, Transactions, Validation, Pest Testing)
    - Dokumentasi Tailwind CSS 4
 2. **Bantuan AI Assistant:**
-   - **Gemini** membantu perancangan awal dan pencarian contoh sintaks.
+   - **Gemini** membantu perancangan awal dan pencarian contoh sintaks dan membantu saya memahami kode yang tidak familiar, yang direkomendasikan oleh AI
    - **Claude** membantu menghasilkan kode untuk aturan bisnis dan logika aplikasi. Claude juga membantu saya memahami alur dan mencocokkannya dengan butir soal.
-   - **ChatGPT** membantu meninjau kesesuaian dengan soal, mengimplementasikan sebagian fitur, menguji alur, dan merapikan dokumentasi.
-   - **GitHub Copilot** membantu memperbaiki layout Admin.
+   - **ChatGPT** membantu meninjau kesesuaian dengan soal.
+
+   Hampir 80% saya membuat projek ini menggunakan AI, seperti membantu membuat semua Controller, Service, integrasi API, fitur opsional, rumus berat volumetrik, rumus perhitungan biaya paket, dan mengimplementasikan hasil design mockup saya ke front-end di website ini.
 
 Saya menyesuaikan hasil bantuan tersebut dengan kebutuhan proyek:
 
