@@ -25,11 +25,6 @@ npm ci --ignore-scripts
 Sesuaikan `.env` dengan akun MySQL lokal dan API key dari panitia.
 
 ```dotenv
-APP_NAME="Priangan Kilat Express"
-APP_ENV=local
-APP_DEBUG=true
-APP_URL=http://localhost:8000
-APP_TIMEZONE=Asia/Jakarta
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -38,11 +33,7 @@ DB_DATABASE=priangan_kilat_express
 DB_USERNAME=akun_mysql_lokal
 DB_PASSWORD=password_mysql_lokal
 
-SESSION_DRIVER=database
-CACHE_STORE=database
-QUEUE_CONNECTION=database
-
-LAYANAN_URL=https://ukksmkn1katapang.next-it.co.id/ekspedisi
+LAYANAN_URL=isi_layanan_url
 LAYANAN_API_KEY=isi_api_key
 ```
 
